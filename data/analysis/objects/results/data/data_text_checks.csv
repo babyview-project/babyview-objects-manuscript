@@ -29,4 +29,4 @@ bodypart_share_bv,0.042707396272483225,14039910.0,analysis/objects/results/data/
 bodypart_share_vedb,0.04350393854770453,3323814.0,analysis/objects/results/data/bodypart_boxes.csv,"144,599 body-part boxes"
 toy_share_main_of_all,0.2006413606347095,1473430.0,analysis/objects/results/data/toy_format_boxes.csv,main-set toy-format BV boxes / all toy-format BV boxes
 toy_share_main_of_tier1,0.30009643495208704,985120.0,analysis/objects/results/data/toy_format_boxes.csv,main-set toy-format BV boxes / Tier 1 toy-format BV boxes
-toy_share_main_of_tier1_nobody,0.3004752621768146,983878.0,analysis/objects/results/data/toy_format_boxes.csv,"main-set toy-format BV boxes / Tier 1 toy-format BV boxes, body parts excluded (2026-12-18)"
+toy_share_main_of_tier1_nobody,0.30087801164507855,982561.0,analysis/objects/results/data/toy_format_boxes.csv,"main-set toy-format BV boxes / Tier 1 toy-format BV boxes, body parts and people excluded (2026-12-21)"

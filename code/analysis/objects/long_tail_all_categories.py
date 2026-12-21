@@ -2,9 +2,9 @@
 """Long tail of the open-vocabulary categories without body parts (SI 1.2; 2026-12-18).
 
 The power-law fit of build_open_nb.py section 2 (frame prevalence pooled over children; power_law.fit), on the
-Tier 1 list without body parts (body_parts.py: 808 of the 828 categories). Only the overall rows (all formats, real
+Tier 1 list without body parts (body_parts.py: 795 of the 828 categories; no body parts or people). Only the overall rows (all formats, real
 only) are written: the per-domain rows of open_long_tail_powerlaw.csv predate the THINGS-27 domain review.
-Output: results/open_renamed_things27/open_long_tail_powerlaw_808.csv
+Output: results/open_renamed_things27/open_long_tail_powerlaw_795.csv
   QOV_LABELS=renamed QOV_CATS=core QOV_DOMAINS=things27 python long_tail_all_categories.py
 """
 import sys; from pathlib import Path
@@ -30,4 +30,4 @@ def run(CATS):
 if __name__ == "__main__":
     keep = [c for c, k in zip(cats.index, BP.drop_body_parts(cats.index)) if k]
     new = run(keep); new = new[new.domain == "all"]
-    new.to_csv(RES / "open_long_tail_powerlaw_808.csv", index=False); print(new.round(3).to_string())
+    new.to_csv(RES / "open_long_tail_powerlaw_795.csv", index=False); print(new.round(3).to_string())

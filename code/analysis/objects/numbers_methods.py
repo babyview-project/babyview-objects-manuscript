@@ -126,6 +126,8 @@ def boxes():
     import variant as V
     cats = pd.read_csv(PRIV / "open_renamed" / "categories.csv", index_col=0).domain
     body = BODY | set(cats[cats == "body_parts"].index)
+    import body_parts as BPS
+    excl = body | BPS.people_categories()                      # body parts and people (2026-12-21)
     main = set(MAIN)
     bp, toy = [], []
     for ds in ("bv", "vedb"):
@@ -140,7 +142,7 @@ def boxes():
             t = ix.format.astype(str) == "toy"
             toy = [{"scope": "all labels", "toy_boxes": int(t.sum())},
                    {"scope": "Tier 1 (828 categories)", "toy_boxes": int((t & cat.isin(TIER1)).sum())},
-                   {"scope": "Tier 1 without body parts (808 categories)", "toy_boxes": int((t & cat.isin(TIER1 - body)).sum())},
+                   {"scope": "Tier 1 without body parts or people (795 categories)", "toy_boxes": int((t & cat.isin(TIER1 - excl)).sum())},
                    {"scope": "main set (150 categories)", "toy_boxes": int((t & cat.isin(main)).sum())}]
         del ix, lab, cat, low, isbody
     bp = pd.DataFrame(bp); write(bp, "bodypart_boxes.csv")
@@ -154,9 +156,9 @@ def boxes():
         "main-set toy-format BV boxes / all toy-format BV boxes")
     add("toy_share_main_of_tier1", t["main set (150 categories)"] / t["Tier 1 (828 categories)"],
         int(t["Tier 1 (828 categories)"]), src, "main-set toy-format BV boxes / Tier 1 toy-format BV boxes")
-    add("toy_share_main_of_tier1_nobody", t["main set (150 categories)"] / t["Tier 1 without body parts (808 categories)"],
-        int(t["Tier 1 without body parts (808 categories)"]), src,
-        "main-set toy-format BV boxes / Tier 1 toy-format BV boxes, body parts excluded (2026-12-18)")
+    add("toy_share_main_of_tier1_nobody", t["main set (150 categories)"] / t["Tier 1 without body parts or people (795 categories)"],
+        int(t["Tier 1 without body parts or people (795 categories)"]), src,
+        "main-set toy-format BV boxes / Tier 1 toy-format BV boxes, body parts and people excluded (2026-12-21)")
 
 
 def categories():
