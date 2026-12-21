@@ -1,0 +1,11 @@
+,export,last_frame_id,frames_reviewed,frames_in_batch,frames_changed
+CoderA_batch1,CoderA_batch1_2026-10-28.zip,199,200,200,179
+CoderA_batch2,CoderA_batch2_2026-11-02.zip,99,100,100,90
+CoderA_batch3,CoderA_batch3_2026-11-03.zip,99,100,100,94
+CoderA_batch4,CoderA_batch4_2026-11-09.zip,99,100,100,95
+CoderA_batch5,CoderA_batch5_2026-11-09.zip,47,48,48,45
+CoderB_batch1,CoderB_batch1_2026-10-30.zip,199,200,200,180
+CoderB_batch2,CoderB_batch2_2026-11-02.zip,99,100,100,92
+CoderB_batch3,CoderB_batch3_2026-11-4.zip,99,100,100,94
+CoderB_batch4,CoderB_batch4_2026-11-6.zip,99,100,100,87
+CoderB_batch5,CoderB_batch5_2026-11-9.zip,51,52,52,47

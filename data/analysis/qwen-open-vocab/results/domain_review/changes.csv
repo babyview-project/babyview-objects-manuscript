@@ -1,0 +1,38 @@
+rater,scheme,category,current,ra
+CoderA,cdi,board,household,other
+CoderA,cdi,bubble,toys,other
+CoderA,cdi,controller,toys,household
+CoderA,cdi,drum,toys,other
+CoderA,cdi,glasses,household,clothing
+CoderA,cdi,pole,household,other
+CoderA,cdi,post,furniture_rooms,other
+CoderA,cdi,purse,household,clothing
+CoderA,cdi,shopping cart,household,vehicles
+CoderA,cdi,sign,household,other
+CoderA,cdi,teddy bear,animals,toys
+CoderA,cdi,tent,toys,outside
+CoderA,cdi,vacuum cleaner,furniture_rooms,household
+CoderA,cdi,watch,household,clothing
+CoderB,cdi,bubble,toys,other
+CoderB,cdi,controller,toys,other
+CoderB,cdi,pole,household,outside
+CoderB,cdi,post,furniture_rooms,outside
+CoderB,cdi,shopping cart,household,other
+CoderB,cdi,sign,household,outside
+CoderB,cdi,teddy bear,animals,toys
+CoderB,cdi,tent,toys,furniture_rooms
+CoderB,cdi,vacuum cleaner,furniture_rooms,household
+CoderB,cdi,watch,household,clothing
+CoderB,cdi,wheel,household,outside
+CoderA,things27,backpack,container,clothing
+CoderA,things27,board,tool,other:board
+CoderA,things27,cloth,tool,other:cloth
+CoderA,things27,helmet,other:helmet,clothing
+CoderA,things27,paper towel,tool,other:paper towel
+CoderA,things27,pot,container,tool
+CoderB,things27,cloth,tool,clothing
+CoderB,things27,heater,electronic device,tool
+CoderB,things27,keyboard,electronic device,other:keyboard
+CoderB,things27,shopping cart,vehicle,container
+CoderB,things27,tent,tool,home decor
+CoderB,things27,tray,container,other:tray

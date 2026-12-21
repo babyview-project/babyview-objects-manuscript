@@ -1,0 +1,182 @@
+category,tier,precision,ci_lo,ci_hi,precision_ties_invalid,precision_ds,keep_strict
+toaster,drop,0.495,0.383,0.61,0.4,0.375,False
+elephant,drop,0.494,0.347,0.639,0.467,0.479,False
+coffee maker,drop,0.486,0.339,0.631,0.5,0.496,False
+duck,drop,0.483,0.344,0.622,0.433,0.473,False
+computer mouse,drop,0.483,0.333,0.642,0.5,0.497,False
+goat,drop,0.475,0.333,0.617,0.433,0.466,False
+boat,drop,0.465,0.37,0.563,0.367,0.301,False
+vase,drop,0.458,0.342,0.583,0.367,0.412,False
+bird,drop,0.458,0.317,0.608,0.333,0.375,False
+bench,drop,0.458,0.333,0.583,0.333,0.398,False
+cracker,drop,0.45,0.35,0.55,0.3,0.363,False
+car,drop,0.444,0.292,0.603,0.367,0.4,False
+train,drop,0.442,0.342,0.542,0.233,0.344,False
+apple,drop,0.439,0.311,0.569,0.367,0.415,False
+fruit,drop,0.433,0.3,0.567,0.333,0.384,False
+banana,drop,0.425,0.303,0.556,0.3,0.344,False
+clip,drop,0.414,0.258,0.569,0.4,0.387,False
+screwdriver,drop,0.4,0.258,0.542,0.3,0.342,False
+toilet paper,drop,0.392,0.25,0.533,0.333,0.361,False
+gun,drop,0.386,0.267,0.511,0.267,0.302,False
+racket,drop,0.378,0.248,0.517,0.3,0.292,False
+shovel,drop,0.367,0.233,0.508,0.267,0.307,False
+cap,drop,0.367,0.242,0.492,0.267,0.317,False
+hair dryer,drop,0.358,0.242,0.483,0.267,0.31,False
+candle,drop,0.358,0.244,0.478,0.233,0.281,False
+sandal,drop,0.347,0.225,0.478,0.267,0.319,False
+shoe,drop,0.342,0.208,0.483,0.267,0.278,False
+airplane,drop,0.333,0.2,0.475,0.267,0.266,False
+screw,drop,0.267,0.167,0.375,0.1,0.154,False
+jug,fragile,0.633,0.533,0.733,0.4,0.614,False
+pillow,fragile,0.617,0.492,0.733,0.467,0.554,False
+turtle,fragile,0.615,0.5,0.727,0.6,0.499,False
+salt shaker,fragile,0.608,0.483,0.733,0.5,0.563,False
+broom,fragile,0.608,0.467,0.742,0.467,0.551,False
+apron,fragile,0.592,0.483,0.692,0.5,0.527,False
+chicken,fragile,0.592,0.467,0.709,0.5,0.522,False
+crate,fragile,0.592,0.475,0.708,0.5,0.545,False
+cardigan,fragile,0.583,0.467,0.7,0.5,0.542,False
+soup,fragile,0.583,0.467,0.7,0.433,0.533,False
+hat,fragile,0.583,0.442,0.717,0.5,0.562,False
+eraser,fragile,0.583,0.458,0.7,0.5,0.529,False
+sheep,fragile,0.575,0.45,0.7,0.467,0.518,False
+tripod,fragile,0.575,0.458,0.683,0.433,0.517,False
+filing cabinet,fragile,0.569,0.467,0.672,0.467,0.528,False
+tricycle,fragile,0.567,0.442,0.7,0.433,0.48,False
+dog,fragile,0.567,0.425,0.708,0.5,0.524,False
+pitcher,fragile,0.558,0.442,0.675,0.4,0.503,False
+glove,fragile,0.558,0.433,0.683,0.433,0.453,False
+cat,fragile,0.558,0.417,0.692,0.467,0.515,False
+teapot,fragile,0.556,0.425,0.683,0.5,0.552,False
+bed,fragile,0.55,0.442,0.658,0.367,0.502,False
+measuring cup,fragile,0.55,0.433,0.667,0.467,0.517,False
+spoon,fragile,0.55,0.425,0.675,0.467,0.519,False
+ice cream,fragile,0.545,0.412,0.673,0.5,0.469,False
+clock,fragile,0.542,0.403,0.681,0.467,0.498,False
+hammer,fragile,0.542,0.392,0.683,0.467,0.502,False
+mop,fragile,0.539,0.428,0.65,0.5,0.488,False
+bread,fragile,0.533,0.4,0.658,0.4,0.461,False
+envelope,fragile,0.533,0.408,0.65,0.4,0.468,False
+utensil,fragile,0.531,0.414,0.644,0.433,0.496,False
+bag,fragile,0.531,0.383,0.672,0.467,0.476,False
+paintbrush,fragile,0.527,0.402,0.65,0.5,0.426,False
+cucumber,fragile,0.519,0.406,0.633,0.5,0.485,False
+shower curtain,fragile,0.515,0.382,0.647,0.433,0.432,False
+penguin,fragile,0.514,0.392,0.639,0.333,0.43,False
+sandwich,fragile,0.508,0.392,0.625,0.367,0.433,False
+fire truck,fragile,0.506,0.378,0.636,0.433,0.459,False
+pot,fragile,0.503,0.381,0.622,0.433,0.473,False
+can,robust,0.637,0.497,0.77,0.6,0.565,False
+tractor,robust,0.633,0.5,0.758,0.6,0.622,False
+balloon,robust,0.633,0.492,0.767,0.6,0.626,False
+ball,robust,0.633,0.483,0.775,0.567,0.58,False
+fan,robust,0.63,0.5,0.758,0.567,0.503,False
+piano,robust,0.625,0.5,0.75,0.533,0.585,False
+basketball,robust,0.625,0.475,0.767,0.533,0.582,False
+lion,robust,0.625,0.492,0.75,0.533,0.59,False
+jar,robust,0.625,0.5,0.744,0.7,0.685,False
+scale,robust,0.625,0.5,0.75,0.533,0.576,False
+sign,robust,0.622,0.486,0.753,0.567,0.599,False
+coat,robust,0.617,0.478,0.758,0.6,0.612,False
+bubble,robust,0.613,0.472,0.755,0.6,0.543,False
+drum,robust,0.611,0.467,0.75,0.633,0.623,False
+chair,robust,0.611,0.481,0.742,0.567,0.634,False
+controller,robust,0.608,0.467,0.75,0.533,0.57,False
+cup,robust,0.608,0.465,0.745,0.6,0.517,False
+phone,robust,0.608,0.475,0.742,0.6,0.646,False
+closet,robust,0.608,0.483,0.725,0.533,0.579,False
+rabbit,robust,0.6,0.472,0.725,0.533,0.568,False
+bucket,robust,0.6,0.45,0.75,0.567,0.581,False
+couch,robust,0.6,0.475,0.725,0.567,0.567,False
+speaker,robust,0.6,0.475,0.717,0.6,0.64,False
+sock,robust,0.598,0.465,0.723,0.6,0.54,False
+skirt,robust,0.594,0.464,0.719,0.567,0.608,False
+camera,robust,0.592,0.458,0.725,0.567,0.597,False
+box,robust,0.592,0.483,0.692,0.533,0.574,False
+watch,robust,0.592,0.45,0.725,0.533,0.543,False
+dumbbell,robust,0.589,0.458,0.717,0.567,0.592,False
+remote control,robust,0.587,0.47,0.703,0.567,0.505,False
+strainer,robust,0.586,0.45,0.717,0.567,0.566,False
+stick,robust,0.581,0.456,0.7,0.533,0.559,False
+desk,robust,0.572,0.425,0.711,0.533,0.55,False
+knife,robust,0.547,0.402,0.687,0.533,0.502,False
+ladle,robust,0.542,0.417,0.667,0.533,0.54,False
+building,safe_ci,0.833,0.733,0.925,0.833,0.852,True
+plate,safe_ci,0.823,0.722,0.913,0.833,0.794,True
+hamper,safe_ci,0.819,0.736,0.897,0.867,0.873,True
+trash can,safe_ci,0.818,0.712,0.912,0.8,0.791,True
+oven,safe_ci,0.792,0.7,0.875,0.733,0.792,True
+truck,safe_ci,0.783,0.663,0.888,0.8,0.722,True
+wallet,safe_ci,0.78,0.687,0.86,0.833,0.779,True
+plant,safe_ci,0.777,0.643,0.893,0.767,0.751,True
+doormat,safe_ci,0.775,0.658,0.875,0.8,0.803,True
+jeans,safe_ci,0.772,0.658,0.878,0.8,0.785,True
+tray,safe_ci,0.767,0.658,0.867,0.733,0.763,True
+guitar,safe_ci,0.767,0.633,0.883,0.733,0.753,True
+tiger,safe_ci,0.758,0.653,0.853,0.867,0.743,True
+garment,safe_ci,0.758,0.642,0.867,0.7,0.729,True
+scarf,safe_ci,0.753,0.658,0.84,0.767,0.75,True
+blanket,safe_ci,0.748,0.63,0.858,0.733,0.687,True
+purse,safe_ci,0.745,0.632,0.85,0.7,0.674,True
+wheel,safe_ci,0.742,0.617,0.858,0.7,0.73,True
+pizza,safe_ci,0.742,0.639,0.842,0.733,0.757,True
+pan,safe_ci,0.731,0.622,0.833,0.733,0.758,True
+cabinet,safe_ci,0.728,0.611,0.836,0.767,0.777,True
+tent,safe_ci,0.725,0.628,0.817,0.7,0.632,True
+shirt,safe_ci,0.72,0.633,0.802,0.8,0.701,True
+owl,safe_ci,0.717,0.6,0.817,0.7,0.732,True
+container,safe_ci,0.717,0.617,0.808,0.733,0.742,True
+appliance,safe_ci,0.717,0.608,0.817,0.667,0.7,True
+necklace,safe_ci,0.717,0.583,0.833,0.667,0.71,True
+light,safe_ci,0.717,0.567,0.85,0.7,0.726,True
+keyboard,safe_ci,0.713,0.592,0.825,0.7,0.659,True
+post,safe_ci,0.71,0.618,0.798,0.7,0.621,True
+orange,safe_ci,0.708,0.585,0.823,0.767,0.673,True
+dishwasher,safe_ci,0.708,0.592,0.817,0.667,0.733,True
+washing machine,safe_ci,0.708,0.583,0.825,0.667,0.694,True
+helmet,safe_ci,0.706,0.583,0.819,0.667,0.722,True
+cloth,safe_ci,0.705,0.588,0.81,0.767,0.7,True
+glass,safe_ci,0.703,0.575,0.822,0.6,0.644,True
+mirror,safe_ci,0.7,0.558,0.833,0.7,0.721,True
+curtain,safe_ci,0.697,0.562,0.82,0.7,0.661,False
+microphone,safe_ci,0.695,0.575,0.808,0.7,0.664,False
+towel,safe_ci,0.694,0.564,0.817,0.667,0.694,False
+basket,safe_ci,0.692,0.567,0.808,0.633,0.684,False
+pole,safe_ci,0.692,0.583,0.8,0.633,0.672,False
+potato,safe_ci,0.69,0.567,0.807,0.7,0.647,False
+pig,safe_ci,0.683,0.567,0.792,0.667,0.677,False
+microwave,safe_ci,0.682,0.55,0.805,0.7,0.684,False
+bear,safe_ci,0.68,0.57,0.785,0.633,0.571,False
+vacuum cleaner,safe_ci,0.677,0.595,0.753,0.733,0.663,False
+stove,safe_ci,0.675,0.55,0.792,0.567,0.633,False
+decoration,safe_ci,0.675,0.575,0.767,0.567,0.651,False
+bus,safe_ci,0.675,0.558,0.783,0.6,0.648,False
+paper towel,safe_ci,0.675,0.542,0.8,0.633,0.659,False
+board,safe_ci,0.673,0.543,0.795,0.7,0.616,False
+table,safe_ci,0.673,0.545,0.788,0.7,0.605,False
+shopping cart,safe_ci,0.672,0.558,0.775,0.7,0.731,False
+belt,safe_ci,0.672,0.547,0.79,0.6,0.588,False
+bottle,safe_ci,0.67,0.568,0.773,0.6,0.523,False
+sink,safe_ci,0.669,0.536,0.794,0.667,0.686,False
+pen,safe_ci,0.668,0.542,0.787,0.667,0.613,False
+cow,safe_ci,0.668,0.533,0.797,0.667,0.652,False
+bicycle,safe_ci,0.667,0.533,0.792,0.6,0.652,False
+monkey,safe_ci,0.667,0.542,0.783,0.6,0.626,False
+boot,safe_ci,0.667,0.517,0.808,0.667,0.671,False
+fish,safe_ci,0.658,0.517,0.789,0.567,0.601,False
+starfish,safe_ci,0.658,0.517,0.792,0.567,0.604,False
+teddy bear,safe_ci,0.658,0.533,0.775,0.533,0.618,False
+dress,safe_ci,0.658,0.525,0.783,0.667,0.669,False
+heater,safe_ci,0.658,0.55,0.767,0.633,0.661,False
+frog,safe_ci,0.653,0.56,0.747,0.667,0.551,False
+vegetable,safe_ci,0.65,0.525,0.767,0.567,0.662,False
+backpack,safe_ci,0.65,0.52,0.772,0.6,0.583,False
+umbrella,safe_ci,0.65,0.517,0.775,0.533,0.615,False
+radio,safe_ci,0.642,0.517,0.758,0.533,0.579,False
+laptop,safe_ci,0.642,0.503,0.778,0.567,0.605,False
+glasses,safe_ci,0.642,0.508,0.775,0.567,0.638,False
+refrigerator,safe_ci,0.642,0.517,0.767,0.6,0.615,False
+binder,safe_ci,0.637,0.523,0.743,0.567,0.543,False
+printer,safe_ci,0.617,0.514,0.719,0.6,0.602,False
+rug,safe_ci,0.61,0.52,0.693,0.6,0.564,False

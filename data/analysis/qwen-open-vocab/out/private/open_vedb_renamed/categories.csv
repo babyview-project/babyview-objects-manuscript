@@ -1,0 +1,784 @@
+cat,boxes,frames,children,real_share,domain,things_concept
+abacus,5,5,2,0.0,toys,abacus
+activity center,6,5,3,0.0,toys,
+adult,1,1,1,1.0,people,
+air conditioner,5427,5382,221,0.9998157361341441,furniture_rooms,air_conditioner
+air fryer,43,43,9,1.0,furniture_rooms,
+air purifier,237,237,22,1.0,furniture_rooms,
+air vent,3225,1453,72,1.0,furniture_rooms,
+airplane,140,95,27,0.03571428571428571,vehicles,airplane
+alligator,7,7,2,0.8571428571428571,animals,alligator
+ambulance,11,9,9,0.6363636363636364,vehicles,ambulance
+apple,434,263,40,0.9792626728110599,food_drink,apple
+appliance,150,141,59,1.0,household,
+apricot,4,2,1,1.0,food_drink,
+apron,107,102,32,0.9906542056074766,clothing,apron
+archway,16,14,12,1.0,furniture_rooms,
+arm,23703,16689,667,0.9997046787326499,body_parts,arm
+armchair,3384,2698,123,0.9973404255319149,furniture_rooms,
+artwork,43,22,16,0.5348837209302325,household,
+avocado,65,59,7,0.8153846153846154,food_drink,avocado
+awning,318,247,30,1.0,furniture_rooms,awning
+baby,7,7,5,1.0,people,baby
+backpack,33393,23904,636,0.9997005360404875,clothing,backpack
+backsplash,140,140,22,1.0,furniture_rooms,
+bag,26509,19714,639,0.999962276962541,household,bag
+bagel,22,18,11,0.6818181818181818,other,bagel
+balcony,344,182,78,1.0,furniture_rooms,
+ball,4603,3633,292,0.7718878991961764,toys,ball
+balloon,549,472,43,0.9453551912568307,toys,balloon
+banana,2377,1138,57,0.995793016407236,food_drink,banana
+banana peel,6,5,2,1.0,food_drink,banana_peel
+band,222,189,50,1.0,clothing,
+banner,311,257,93,1.0,other,banner
+barn,39,38,5,1.0,outside,
+barrel,224,148,43,1.0,household,barrel
+baseball,28,19,10,0.9285714285714286,toys,baseball
+baseball bat,8,8,7,1.0,toys,baseball_bat
+baseboard,523,480,124,1.0,furniture_rooms,
+basin,7,6,5,1.0,household,
+basket,6926,5831,307,0.998556165174704,household,basket
+basketball,136,113,25,0.7720588235294118,toys,basketball
+bat,4,4,4,0.5,toys,
+bathtub,82,77,38,1.0,furniture_rooms,bathtub
+bead,23,17,2,1.0,toys,bead
+beam,69,46,17,1.0,furniture_rooms,
+bean,156,153,8,1.0,food_drink,bean
+bean bag,250,202,15,0.9,furniture_rooms,
+beanie,709,674,46,1.0,other,beanie
+bear,447,298,66,0.4407158836689038,animals,bear
+bed,4293,4146,130,0.9927789424644771,furniture_rooms,bed
+bed sheet,86,86,26,1.0,household,
+bedding,19,18,8,1.0,household,
+bedspread,208,205,38,1.0,household,
+bee,110,110,40,0.13636363636363635,animals,bee
+bell,26,20,8,1.0,household,bell
+belt,42,42,18,1.0,clothing,belt
+bench,14259,10593,410,1.0,furniture_rooms,bench
+bicycle,1685,1204,151,0.9744807121661722,vehicles,
+bin,2427,1809,330,1.0,household,bin
+binder,177,164,61,1.0,household,binder
+bird,1183,405,133,0.7032967032967034,animals,bird
+biscuit,1,1,1,1.0,food_drink,biscuit
+blackboard,4435,4367,266,0.9981961668545659,household,
+blanket,2299,2154,136,1.0,household,blanket
+blender,314,301,77,1.0,furniture_rooms,blender
+blinds,4142,3351,263,0.9997585707387735,furniture_rooms,
+block,1145,722,153,0.07248908296943231,toys,block
+blouse,143,139,68,0.9790209790209791,clothing,blouse
+blueberry,39,25,1,1.0,food_drink,blueberry
+board,559,528,177,0.9946332737030411,household,board
+board game,699,537,116,0.9027181688125894,toys,board_game
+boat,483,208,42,0.8012422360248447,vehicles,boat
+book,52120,23351,568,0.9972755180353031,household,book
+bookshelf,6728,5450,316,0.9997027348394768,furniture_rooms,bookshelf
+boot,544,272,49,0.9963235294117647,clothing,boot
+bottle,55728,36313,577,0.9990130634510479,household,bottle
+bow,25,17,9,0.96,clothing,
+bowl,14632,9490,274,0.999316566429743,household,bowl
+box,48270,29402,640,0.9982805054899524,household,box
+boy,5,5,3,0.8,people,boy
+bracelet,5893,5384,227,1.0,clothing,
+branch,140,95,42,1.0,outside,branch
+bread,529,398,54,0.9395085066162571,food_drink,bread
+brick,163,132,85,0.9815950920245399,toys,brick
+bridge,333,329,59,0.9819819819819819,outside,
+broccoli,64,54,12,0.984375,food_drink,broccoli
+broom,287,284,65,1.0,household,broom
+brush,486,431,63,0.9876543209876543,household,brush
+bubble,269,103,5,0.9962825278810409,toys,bubble
+bucket,1393,1124,235,0.9856424982053122,household,bucket
+building,63089,40189,437,0.995625227852716,outside,
+burner,287,109,15,1.0,furniture_rooms,burner
+bus,703,663,68,0.9487908961593172,vehicles,bus
+bush,13453,7910,338,0.9999256671374415,outside,bush
+butter,46,43,11,1.0,food_drink,butter
+butterfly,15,12,8,0.4,animals,butterfly
+button,516,254,70,0.8895348837209303,clothing,
+cabinet,25818,18020,521,0.9998450693314742,furniture_rooms,cabinet
+cable,34878,25124,645,1.0,household,cable
+cactus,39,18,4,0.8974358974358975,outside,cactus
+cage,21,11,9,0.9523809523809523,household,cage
+cake,107,21,10,0.9626168224299065,food_drink,cake
+calculator,378,356,80,0.9788359788359788,household,calculator
+calendar,860,851,102,0.9883720930232558,household,
+camera,5077,4298,403,0.9834547961394524,household,
+can,3331,2469,214,0.999699789852897,household,can
+candle,1192,942,179,0.9941275167785235,household,candle
+candle holder,144,126,25,1.0,household,
+candy,123,80,17,1.0,food_drink,candy
+canister,98,75,38,1.0,household,canister
+canopy,39,32,14,1.0,other,
+cap,1727,1601,236,0.998262883613202,clothing,cap
+car,76660,26976,511,0.9846073571614923,vehicles,car
+car seat,1086,827,58,0.996316758747698,vehicles,car_seat
+car window,847,516,43,0.9988193624557261,other,
+card,68711,13689,604,0.9956921017013287,household,card
+cardboard,1268,1166,393,0.9960567823343849,household,cardboard
+cardigan,435,412,81,1.0,clothing,cardigan
+carrot,1333,765,21,0.9992498124531133,food_drink,carrot
+cart,310,270,86,0.8580645161290322,household,cart
+carton,278,123,32,1.0,household,
+cartoon,55,45,17,0.0,toys,
+case,682,635,102,1.0,household,
+castle,22,21,7,0.0,toys,
+cat,986,811,129,0.38336713995943206,animals,cat
+cat tree,188,184,9,0.9840425531914894,household,
+caterpillar,210,210,59,0.15714285714285714,animals,caterpillar
+cd,71,64,37,1.0,other,
+celery,241,189,7,1.0,food_drink,celery
+cereal,129,126,20,1.0,food_drink,cereal
+chair,105959,54140,634,0.9991789276984494,furniture_rooms,chair
+chalk,144,139,20,1.0,toys,chalk
+chandelier,183,181,16,1.0,household,chandelier
+charger,673,627,123,1.0,household,charger
+chart,212,165,63,0.37735849056603776,other,
+cheerio,3,3,2,1.0,food_drink,
+cheese,99,90,18,1.0,food_drink,cheese
+cherry,10,8,2,0.7,food_drink,cherry
+chest,9,9,4,1.0,furniture_rooms,
+chick,63,63,32,0.015873015873015872,animals,chick
+chicken,131,80,15,0.7786259541984732,animals,
+child,45,41,15,0.9777777777777777,people,
+chimney,152,145,65,0.9868421052631579,furniture_rooms,chimney
+chopstick,249,222,14,1.0,household,
+christmas ornament,140,26,1,0.9928571428571429,other,
+circle,126,72,49,0.09523809523809523,other,
+clip,52,48,17,1.0,household,
+clock,6517,6153,388,0.9740678226177689,household,clock
+clog,21,10,4,1.0,other,
+closet,1820,1753,141,1.0,furniture_rooms,closet
+cloth,1175,1073,165,1.0,household,
+clothes,4309,2311,276,0.9972151311209098,clothing,clothes
+clothes rack,75,57,32,1.0,furniture_rooms,
+clothespin,6,5,3,0.8333333333333334,household,clothespin
+clothing rack,342,202,28,1.0,furniture_rooms,
+cloud,8584,6685,297,0.9833410997204101,outside,cloud
+coaster,244,204,49,1.0,household,coaster
+coat,2860,2282,214,0.9996503496503496,clothing,coat
+coat rack,128,100,22,1.0,furniture_rooms,coat_rack
+coffee machine,185,119,16,1.0,furniture_rooms,
+coffee maker,1216,1194,92,0.9983552631578947,household,
+coffee pot,24,24,14,1.0,household,coffee_pot
+coin,116,73,25,0.9310344827586207,other,coin
+colander,189,187,32,1.0,household,
+collar,26,26,9,1.0,clothing,collar
+column,1912,937,227,1.0,furniture_rooms,column
+comb,20,19,9,1.0,household,comb
+comforter,154,154,40,1.0,household,
+computer,2011,1690,287,0.7618100447538538,household,computer
+computer monitor,21488,14117,475,0.9660740878629933,household,
+computer mouse,21619,19776,460,0.9946806050233591,household,
+computer screen,3028,2372,316,0.0274108322324967,household,computer_screen
+concrete,43,43,23,1.0,other,
+concrete slab,23,19,12,1.0,other,
+cone,550,306,94,0.9927272727272727,toys,
+console,84,80,19,1.0,household,
+container,4575,3347,244,1.0,household,container
+controller,1578,1019,55,0.9987325728770595,toys,
+cookie,618,274,37,0.8090614886731392,food_drink,cookie
+cookie cutter,2,1,1,1.0,household,cookie_cutter
+cooler,32,31,10,1.0,household,cooler
+cord,1363,1033,300,1.0,household,cord
+corkboard,356,347,112,1.0,household,corkboard
+corn,22,21,5,1.0,food_drink,corn
+couch,8862,8358,317,0.99322951929587,furniture_rooms,couch
+counter,4688,4447,163,0.9997866894197952,furniture_rooms,counter
+countertop,4350,4258,118,1.0,furniture_rooms,
+cover,3,3,3,1.0,household,
+cow,56,44,12,0.17857142857142858,animals,cow
+crab,25,23,14,0.44,animals,crab
+cracker,57,45,28,0.9649122807017544,food_drink,cracker
+cradle,1,1,1,1.0,furniture_rooms,
+craft,8,3,1,1.0,toys,
+crane,29,27,17,1.0,vehicles,crane
+crate,153,93,39,1.0,household,crate
+crayon,445,217,37,0.9191011235955057,toys,crayon
+crib,21,21,5,1.0,furniture_rooms,crib
+crocodile,8,8,6,0.0,animals,
+croissant,6,5,4,0.5,food_drink,croissant
+crumb,3,3,3,1.0,food_drink,crumb
+cube,196,193,36,0.42857142857142855,toys,
+cucumber,70,47,17,0.9857142857142858,food_drink,cucumber
+cup,26106,19941,535,0.9911897648050256,household,cup
+cup holder,41,34,11,1.0,household,
+cupboard,96,76,40,1.0,furniture_rooms,
+cupcake,18,4,3,0.9444444444444444,food_drink,cupcake
+curtain,14317,11541,400,0.9997904588950199,furniture_rooms,curtain
+cushion,2496,1727,278,0.9983974358974359,furniture_rooms,cushion
+cutting board,2702,2560,67,0.9996299037749815,household,cutting_board
+cylinder,207,191,60,1.0,other,
+cymbal,1,1,1,1.0,other,cymbal
+deck,31,31,15,1.0,other,
+decoration,735,366,47,0.9959183673469387,household,
+deer,13,13,4,0.7692307692307693,animals,deer
+desk,22299,20121,497,0.9997309296381004,furniture_rooms,desk
+diaper,3,3,1,1.0,clothing,diaper
+dinosaur,26,22,14,0.15384615384615385,animals,
+disc,19,16,12,1.0,toys,
+dish,3034,1420,92,0.998681608437706,household,dish
+dish brush,231,209,20,1.0,household,
+dish rack,2043,1876,71,1.0,household,
+dish soap,924,860,63,1.0,household,
+dishwasher,881,877,71,1.0,furniture_rooms,dishwasher
+display case,534,414,34,1.0,household,
+dog,1282,1185,225,0.6942277691107644,animals,dog
+doll,1863,1522,231,0.1266774020397209,toys,doll
+dolphin,3,3,3,0.3333333333333333,animals,dolphin
+donut,254,71,14,0.905511811023622,food_drink,donut
+door,74758,54462,686,0.9995719521656545,furniture_rooms,door
+door handle,4009,3507,432,1.0,furniture_rooms,
+door knob,10,10,9,1.0,furniture_rooms,
+doorframe,439,364,175,1.0,furniture_rooms,
+doorknob,2065,1691,360,1.0,furniture_rooms,doorknob
+doormat,420,390,104,1.0,household,doormat
+dragon,8,8,3,0.0,people,
+drain,158,141,75,1.0,furniture_rooms,drain
+drawer,3809,2892,246,0.9997374639012864,furniture_rooms,drawer
+drawer unit,342,335,79,1.0,furniture_rooms,
+drawing,2075,1514,147,0.0014457831325301205,household,
+dress,1127,1040,165,0.968944099378882,clothing,dress
+dresser,1386,1382,59,1.0,furniture_rooms,dresser
+drill,19,18,6,0.8421052631578947,household,drill
+drum,56,35,12,0.8571428571428571,toys,drum
+dryer,143,134,29,1.0,furniture_rooms,dryer
+drying rack,51,50,20,1.0,household,
+duck,3341,559,126,0.9419335528284944,animals,duck
+dumbbell,79,40,9,0.9873417721518988,household,dumbbell
+dustpan,55,55,11,1.0,household,dustpan
+duvet,140,140,25,1.0,household,
+ear,30,29,24,1.0,body_parts,ear
+earring,89,88,49,1.0,clothing,earring
+easel,34,33,9,1.0,household,easel
+egg,1735,920,62,0.9314121037463977,food_drink,egg
+egg carton,106,82,9,0.9905660377358491,household,
+eggplant,9,7,4,0.8888888888888888,food_drink,eggplant
+elephant,103,97,42,0.13592233009708737,animals,elephant
+elmo,21,21,10,0.09523809523809523,other,
+entertainment center,155,155,36,1.0,other,
+envelope,686,564,98,1.0,household,envelope
+eraser,626,593,51,1.0,household,eraser
+excavator,46,41,14,1.0,vehicles,
+exercise bike,39,39,4,1.0,household,
+eye,160,141,80,0.0125,body_parts,eye
+face,449,390,125,0.2516703786191537,body_parts,face
+fan,4467,4362,237,0.9747033803447503,household,fan
+faucet,4423,4257,113,1.0,household,faucet
+feet,20,20,11,1.0,body_parts,
+fence,6583,6001,328,0.9987847485948655,outside,fence
+field,262,217,28,0.9465648854961832,outside,
+figurine,102,54,21,0.4019607843137255,toys,figurine
+filing cabinet,135,122,52,0.9925925925925926,furniture_rooms,filing_cabinet
+finger,325,195,93,0.9938461538461538,body_parts,finger
+fire,312,311,19,0.6346153846153846,outside,fire
+fire extinguisher,687,683,158,1.0,household,
+fire hydrant,737,718,118,0.9959294436906377,outside,fire_hydrant
+fire truck,88,38,9,0.10227272727272728,vehicles,
+fireplace,736,732,53,0.998641304347826,furniture_rooms,fireplace
+fish,1050,381,47,0.7619047619047619,animals,fish
+fish tank,228,224,5,1.0,household,
+flag,1942,1565,295,0.9361483007209063,outside,flag
+flamingo,2,2,2,0.5,animals,flamingo
+flip-flop,465,245,58,1.0,clothing,flip_flop
+flower,5418,3124,258,0.8938722775932079,outside,flower
+flower arrangement,73,65,23,0.958904109589041,household,
+flower pot,719,199,46,1.0,household,
+flowerpot,2014,722,79,1.0,household,
+foil,33,28,10,1.0,household,
+foot,2326,1751,266,0.9987102321582115,body_parts,foot
+football,2,2,2,0.0,toys,football
+footstool,36,35,16,1.0,furniture_rooms,
+fork,695,640,56,1.0,household,fork
+fox,36,36,8,0.25,animals,fox
+frame,336,260,94,1.0,household,frame
+frog,501,485,20,0.007984031936127744,animals,frog
+fruit,79,49,16,0.9873417721518988,food_drink,fruit
+frying pan,1007,860,40,1.0,household,
+game,440,429,39,0.02727272727272727,toys,game
+game console,211,199,30,0.943127962085308,toys,
+game controller,3396,2123,81,0.9708480565371025,toys,
+game piece,384,44,15,0.421875,toys,
+garage door,247,203,36,1.0,other,
+garbage bin,221,166,78,1.0,household,
+garland,52,47,13,1.0,household,
+garlic,277,151,12,1.0,food_drink,garlic
+garment,112,65,27,1.0,clothing,
+gate,74,70,34,1.0,other,gate
+gear,1,1,1,1.0,other,gear
+ghost,2,2,1,0.0,people,
+gift,2,2,2,1.0,other,gift
+giraffe,125,125,10,0.088,animals,giraffe
+girl,34,33,7,0.23529411764705882,people,girl
+glass,2963,2046,122,1.0,household,glass
+glass door,48,35,24,1.0,other,
+glasses,4638,3848,340,0.9969814575247952,household,glasses
+globe,259,258,20,0.8725868725868726,household,globe
+glove,753,529,84,0.99734395750332,clothing,glove
+goal,104,92,10,0.9807692307692307,outside,
+goat,229,75,7,0.9868995633187773,animals,goat
+grape,8,8,5,0.875,food_drink,grape
+grass,17766,15272,352,0.9991556906450524,outside,grass
+grater,91,91,13,1.0,household,grater
+gravel,235,224,105,1.0,other,gravel
+grill,121,113,26,1.0,outside,grill
+guitar,1304,1186,37,0.9217791411042945,household,guitar
+gun,40,38,23,0.125,toys,gun
+hair,3993,3092,350,0.9974956173303281,body_parts,hair
+hair bun,17,17,12,1.0,body_parts,
+hair clip,35,33,4,1.0,clothing,
+hair dryer,140,140,27,1.0,household,
+hair tie,79,77,35,1.0,clothing,
+hairbrush,24,23,14,1.0,household,hairbrush
+hammer,63,60,15,0.7936507936507936,household,hammer
+hamper,31,31,13,1.0,household,
+hand,102260,62100,709,0.9988949735967143,body_parts,hand
+handle,539,334,147,1.0,household,handle
+handrail,4321,2659,312,1.0,furniture_rooms,
+hanger,307,155,50,1.0,household,hanger
+hat,4356,3819,333,0.991505968778696,clothing,hat
+head,1792,1358,248,0.8967633928571429,body_parts,
+headband,1830,1598,259,0.9950819672131147,clothing,headband
+headboard,306,304,39,1.0,furniture_rooms,
+headphones,9033,8157,416,0.9978966013506033,household,headphones
+heart,26,20,8,0.4230769230769231,other,
+heater,826,812,135,1.0,furniture_rooms,heater
+hedge,177,157,81,1.0,outside,hedge
+helicopter,6,6,5,0.16666666666666666,vehicles,helicopter
+helmet,1199,1086,174,0.9616346955796498,clothing,helmet
+hinge,362,185,83,1.0,household,hinge
+hippo,3,3,1,0.0,animals,
+hood,86,81,25,1.0,clothing,hood
+hoodie,2888,2624,128,1.0,clothing,hoodie
+hook,157,33,13,0.9936305732484076,household,
+hoop,1292,799,27,0.9907120743034056,toys,
+hose,261,247,54,1.0,outside,hose
+house,20751,11766,360,0.9920003855235893,outside,
+hula hoop,7,7,6,0.8571428571428571,toys,hula_hoop
+humidifier,4,4,3,1.0,household,
+ice cream,120,29,18,0.7,food_drink,ice_cream
+illustration,15,13,9,0.0,household,
+insect,6,6,6,0.3333333333333333,animals,
+island,282,281,49,0.9964539007092199,outside,
+jacket,7826,5735,341,1.0,clothing,jacket
+jar,8813,4819,170,0.9989787813457393,household,jar
+jeans,6059,5395,340,0.9998349562634098,clothing,jeans
+jug,40,29,9,0.95,household,jug
+juice,46,37,3,1.0,food_drink,juice
+kettle,777,771,62,1.0,household,kettle
+key,776,738,135,0.9935567010309279,household,key
+keyboard,24195,22294,522,0.9972308328166977,household,keyboard
+kitchen,31,31,11,0.22580645161290322,furniture_rooms,
+kitchen set,1,1,1,0.0,toys,
+kiwi,7,7,4,0.8571428571428571,food_drink,kiwi
+knee,692,480,113,1.0,body_parts,knee
+knife,4673,3788,97,0.9991440188315857,household,knife
+knife block,354,350,29,1.0,household,
+knob,1641,532,71,1.0,household,knob
+label,540,473,39,1.0,other,
+ladder,487,471,133,1.0,outside,ladder
+ladle,255,239,20,1.0,household,ladle
+ladybug,8,8,8,0.0,animals,ladybug
+lamp,16582,14429,585,0.9949342660716439,household,lamp
+lampshade,19,16,13,1.0,household,lampshade
+landscape,136,83,23,0.0,outside,
+lantern,20,20,4,1.0,household,lantern
+laptop,97322,59942,698,0.9894782269168327,household,laptop
+lawn,661,600,170,0.9984871406959153,outside,
+leaf,4225,1340,111,0.9928994082840237,outside,leaf
+leg,8178,5062,404,0.999755441428222,body_parts,leg
+leggings,516,507,88,1.0,clothing,leggings
+lego,52,29,8,0.057692307692307696,toys,lego
+lemon,16,14,7,0.9375,food_drink,lemon
+letter,115,38,17,0.09565217391304348,other,
+lettuce,70,62,12,1.0,food_drink,lettuce
+lid,1050,922,88,1.0,household,lid
+light,42314,19748,591,0.9973767547383845,household,
+light bulb,853,411,106,0.9859320046893317,household,
+light fixture,8895,5352,457,0.9997751545812255,furniture_rooms,
+light switch,2515,2197,355,0.9996023856858847,furniture_rooms,light_switch
+lime,14,9,3,1.0,food_drink,lime
+lion,40,37,11,0.4,animals,lion
+lizard,16,16,4,0.1875,animals,lizard
+lock,15,15,12,0.9333333333333333,household,lock
+log,812,458,68,0.9950738916256158,outside,log
+logo,98,96,57,0.30612244897959184,other,
+lunch box,42,39,25,1.0,household,
+magazine,833,697,90,1.0,household,
+magnet,1168,389,61,1.0,household,magnet
+mallet,6,2,1,1.0,toys,mallet
+man,208,183,80,0.7692307692307693,people,man
+mango,4,2,1,1.0,food_drink,mango
+mantel,78,78,4,1.0,furniture_rooms,
+map,1081,1059,96,0.33950046253469013,household,map
+maraca,1,1,1,0.0,toys,
+marker,2788,1924,94,0.9971305595408895,household,marker
+mask,7405,6027,274,0.9723160027008778,clothing,mask
+mat,784,705,124,0.9974489795918368,household,mat
+mattress,195,156,31,1.0,furniture_rooms,mattress
+measuring cup,175,134,17,1.0,household,measuring_cup
+meat,779,605,32,0.9781771501925546,food_drink,meat
+melon,7,5,3,1.0,food_drink,melon
+mesh,10,10,8,1.0,household,
+microphone,1391,1347,148,0.9834651329978433,household,microphone
+microwave,2994,2964,106,1.0,furniture_rooms,microwave
+milk,69,19,11,1.0,food_drink,milk
+mirror,3293,2753,126,1.0,household,mirror
+mixer,237,237,11,0.9957805907172996,household,mixer
+mobile,2,2,2,0.0,toys,
+mold,9,7,1,1.0,household,
+monitor,24035,17070,473,0.9822342417308092,household,
+monkey,132,131,51,0.06818181818181818,animals,monkey
+monster,39,23,6,0.0,people,
+moon,241,219,16,0.004149377593360996,outside,
+mop,189,188,24,1.0,household,mop
+mountain,300,287,45,0.6733333333333333,outside,
+mouse,117,115,64,0.717948717948718,animals,
+mouth,5,5,2,0.0,body_parts,mouth
+muffin,61,25,11,0.9672131147540983,food_drink,muffin
+muffin tin,8,8,2,1.0,household,
+mulch,24,20,16,1.0,other,mulch
+mushroom,677,617,27,0.36484490398818314,outside,mushroom
+napkin,890,618,48,1.0,household,napkin
+necklace,403,365,64,1.0,clothing,necklace
+net,317,314,17,1.0,household,net
+newspaper,546,510,82,0.9963369963369964,household,
+nightstand,686,677,59,1.0,furniture_rooms,nightstand
+noodle,161,121,11,0.9751552795031055,food_drink,noodle
+nose,1,1,1,0.0,body_parts,nose
+note,999,558,79,1.0,other,
+notebook,6081,5870,261,0.9998355533629337,household,notebook
+number,90,72,39,0.5666666666666667,other,
+octopus,1836,1802,150,0.14215686274509803,animals,octopus
+onion,707,510,23,0.9971711456859972,food_drink,onion
+orange,637,395,21,0.989010989010989,food_drink,orange
+ottoman,325,320,41,1.0,furniture_rooms,ottoman
+outlet,3257,2732,301,1.0,furniture_rooms,outlet
+oven,3192,3150,99,0.9993734335839599,furniture_rooms,oven
+oven mitt,370,308,32,1.0,household,
+overalls,12,12,7,0.8333333333333334,clothing,overalls
+owl,99,85,18,0.010101010101010102,animals,owl
+package,1036,462,90,0.999034749034749,household,
+packaging,137,79,31,1.0,household,
+paint,1523,149,10,0.9993434011818779,household,paint
+paintbrush,686,218,9,1.0,household,paintbrush
+painting,2256,1728,88,0.42774822695035464,household,painting
+pajamas,21,20,15,1.0,clothing,pajamas
+pan,1883,1566,63,0.9994689325544344,household,pan
+pancake,178,51,7,1.0,food_drink,pancake
+panda,575,539,22,0.022608695652173914,animals,panda
+pants,16455,13131,553,0.9997569127924643,clothing,pants
+paper,34720,23136,639,0.9994815668202764,household,paper
+paper roll,69,67,34,1.0,household,
+paper towel,1600,1426,130,1.0,household,paper_towel
+paper towel roll,982,912,113,1.0,household,
+pasta,136,133,14,1.0,food_drink,pasta
+path,14502,14387,301,1.0,outside,
+patio,23,23,5,1.0,other,
+pavement,1978,1958,289,1.0,outside,
+pea,5,5,3,1.0,food_drink,pea
+pea pod,1,1,1,0.0,food_drink,
+peach,4,3,3,1.0,food_drink,peach
+pear,2,2,2,1.0,food_drink,pear
+peel,41,32,3,1.0,food_drink,
+peg,22,3,2,1.0,toys,peg
+pegboard,5,5,4,1.0,household,
+pen,14384,12534,375,0.999860956618465,household,pen
+pen holder,349,346,35,1.0,household,
+pencil,4629,4057,261,0.9995679412400087,household,pencil
+pencil case,212,206,50,0.9858490566037735,household,
+pencil holder,150,141,28,1.0,household,
+penguin,170,159,13,0.029411764705882353,animals,penguin
+pepper,8,7,6,0.875,food_drink,
+pepper grinder,11,11,6,1.0,household,
+phone,44288,37087,642,0.9966356575144508,household,
+photo,2350,446,73,0.0574468085106383,household,
+piano,5388,4166,87,0.9944320712694877,household,piano
+picture,29561,13015,457,0.5572883190690436,household,
+picture frame,5171,3211,256,0.998452910462193,household,
+pig,134,134,50,0.07462686567164178,animals,pig
+pillar,1541,812,193,1.0,furniture_rooms,
+pillow,7217,4187,220,0.9972287654149924,household,pillow
+pineapple,9,9,5,0.7777777777777778,food_drink,pineapple
+pinecone,4,4,2,1.0,other,pinecone
+pipe,1077,843,185,0.9990714948932219,household,
+pitcher,73,69,18,1.0,household,pitcher
+pizza,151,140,22,0.9072847682119205,food_drink,pizza
+place mat,117,97,20,1.0,household,place_mat
+placemat,338,299,33,1.0,household,
+planet,860,338,6,0.06627906976744186,other,
+plank,61,38,19,1.0,household,
+plant,10411,6186,339,0.9931802900778023,household,plant
+planter,268,186,49,1.0,household,
+planter box,23,18,12,1.0,other,
+plate,11607,6943,214,0.9943137761695529,household,plate
+play structure,7,7,4,0.5714285714285714,toys,
+play tunnel,1,1,1,0.0,other,
+playhouse,14,14,3,0.2857142857142857,toys,
+playset,9,9,1,0.6666666666666666,toys,
+plug,123,91,50,1.0,household,plug
+plum,7,1,1,1.0,food_drink,plum
+pole,8803,6263,368,1.0,household,pole
+polo shirt,93,93,19,1.0,other,polo_shirt
+pom-pom,2,2,1,1.0,toys,pom-pom
+pony,114,101,35,0.21052631578947367,animals,pony
+pool,51,51,7,0.9803921568627451,outside,
+post,347,185,112,1.0,furniture_rooms,
+poster,22700,14519,435,0.9690748898678414,household,poster
+pot,4073,2955,133,0.9977903265406335,household,pot
+potato,1101,598,26,0.9981834695731153,food_drink,potato
+potty chair,2,2,2,1.0,household,
+pouch,649,626,112,0.9984591679506933,household,
+power cord,94,84,55,0.9893617021276596,household,
+power line,449,416,58,1.0,other,power_line
+power strip,809,797,140,1.0,household,
+pressure cooker,51,51,12,1.0,household,
+printer,897,897,130,0.9988851727982163,household,printer
+pumpkin,1385,1327,24,0.9718411552346571,food_drink,pumpkin
+purse,2135,1811,304,1.0,household,purse
+puzzle,2035,1178,65,0.6702702702702703,toys,
+puzzle piece,2572,471,17,0.8534214618973561,toys,
+quilt,160,152,27,1.0,household,quilt
+rabbit,354,324,36,0.096045197740113,animals,rabbit
+rack,308,275,82,1.0,furniture_rooms,
+racket,95,84,39,0.9789473684210527,toys,racket
+radiator,8254,8117,356,1.0,furniture_rooms,radiator
+radio,171,171,25,1.0,household,radio
+rag,35,26,11,1.0,household,rag
+railing,3553,2673,316,1.0,furniture_rooms,railing
+rainbow,78,78,43,0.11538461538461539,outside,
+ramp,56,53,40,0.9821428571428571,toys,ramp
+range hood,528,528,40,1.0,furniture_rooms,
+rattle,228,223,88,0.07894736842105263,toys,rattle
+record player,3,3,3,0.3333333333333333,other,record_player
+refrigerator,4763,4496,154,0.9991601931555742,furniture_rooms,refrigerator
+remote control,2039,1967,236,0.9921530161844041,household,remote_control
+rhinoceros,4,4,1,0.75,animals,rhinoceros
+rice,330,315,31,0.996969696969697,food_drink,rice
+rice cooker,57,57,17,1.0,furniture_rooms,
+ring,888,861,157,0.9943693693693694,clothing,ring
+robe,8,8,7,0.875,clothing,robe
+robot,79,79,26,0.08860759493670886,toys,robot
+rock,22481,6453,260,0.9994662159156621,outside,rock
+rocket,102,100,17,0.029411764705882353,toys,rocket
+rocking horse,2,2,1,0.0,toys,rocking_horse
+rolling pin,2,2,2,1.0,household,rolling_pin
+roof,52,48,17,1.0,outside,
+rope,163,154,33,1.0,household,rope
+rose,13,7,3,0.07692307692307693,outside,rose
+rug,12829,11482,370,0.999064619222075,furniture_rooms,rug
+ruler,453,453,93,0.9955849889624724,household,ruler
+sailboat,4,3,1,1.0,vehicles,sailboat
+salad,88,76,13,1.0,food_drink,salad
+salt shaker,172,169,11,1.0,household,
+sand,193,193,11,0.9948186528497409,outside,sand
+sandal,3566,2006,213,1.0,clothing,sandal
+sandwich,302,237,26,0.9768211920529801,food_drink,sandwich
+saucepan,94,87,17,1.0,household,
+scale,137,130,12,1.0,household,scale
+scarf,155,154,48,0.9870967741935484,clothing,scarf
+scissors,2071,2036,162,0.9932399806856591,household,scissors
+scoop,2,2,2,1.0,household,scoop
+scooter,59,57,27,0.9322033898305084,toys,scooter
+scratching post,27,23,4,0.7037037037037037,household,
+screen,10191,8483,572,0.08556569522127368,household,
+screw,119,53,15,0.9663865546218487,household,screw
+screwdriver,412,345,69,0.9975728155339806,household,screwdriver
+seahorse,2,2,2,0.0,animals,seahorse
+seal,4,2,2,0.75,animals,seal
+seashell,6,4,3,1.0,outside,
+seat,1701,606,45,1.0,furniture_rooms,
+shadow,4495,3121,234,1.0,other,
+shaker,67,44,19,1.0,household,shaker
+shape sorter,57,54,3,0.017543859649122806,toys,
+shark,45,18,5,0.15555555555555556,animals,shark
+shed,185,165,34,1.0,outside,
+sheep,75,38,12,0.8666666666666667,animals,sheep
+sheet,100,85,14,1.0,household,sheet
+shelf,20706,18441,533,0.999951704819859,furniture_rooms,shelf
+ship,17,16,8,0.29411764705882354,vehicles,ship
+shirt,49713,34699,593,0.9984712248305272,clothing,shirt
+shoe,50004,23188,623,0.997960163186945,clothing,shoe
+shoe rack,68,67,25,1.0,furniture_rooms,
+shopping cart,602,443,16,0.9983388704318937,household,shopping_cart
+shorts,18301,15152,412,0.9996721490628927,clothing,shorts
+shovel,88,83,33,0.9545454545454546,outside,shovel
+shower curtain,45,43,15,1.0,household,shower_curtain
+shower head,5,5,5,1.0,household,
+shutter,10,5,3,1.0,furniture_rooms,shutter
+sideboard,1,1,1,1.0,furniture_rooms,
+sidewalk,5169,5102,295,1.0,other,
+sign,17472,13194,560,0.9947916666666666,household,
+sink,6110,5597,197,0.9996726677577742,furniture_rooms,sink
+skateboard,813,785,100,0.933579335793358,toys,skateboard
+skeleton,23,23,11,0.5652173913043478,toys,skeleton
+skirt,1467,1427,202,1.0,clothing,skirt
+skull,375,278,60,0.64,body_parts,skull
+skylight,2,2,2,1.0,furniture_rooms,
+sleeve,10899,8555,424,0.9999082484631617,clothing,
+slide,177,157,18,0.6610169491525424,outside,slide
+slipper,872,450,78,1.0,clothing,slipper
+smart speaker,1,1,1,1.0,household,
+smiley face,12,12,4,0.08333333333333333,other,
+smoke detector,427,418,108,1.0,household,
+snack,235,139,30,1.0,food_drink,snack
+snake,5,5,5,0.4,animals,snake
+snow,12674,9628,82,0.9994476881805271,outside,snow
+snowman,45,40,21,0.4888888888888889,outside,snowman
+soap,489,407,52,0.9979550102249489,household,soap
+soap dispenser,302,292,78,1.0,household,
+sock,2045,1245,167,0.9960880195599022,clothing,sock
+socket,823,671,155,1.0,furniture_rooms,
+soda can,247,168,34,1.0,food_drink,
+soil,437,317,81,1.0,outside,
+soup,274,267,23,0.9708029197080292,food_drink,soup
+spaghetti,33,33,12,1.0,food_drink,spaghetti
+spatula,1610,1477,62,0.9987577639751553,household,spatula
+speaker,1671,1520,182,0.9982046678635548,household,speaker
+spice,97,40,19,1.0,food_drink,
+spice rack,154,149,24,1.0,household,
+spider,26,18,9,0.2692307692307692,animals,spider
+sponge,1805,1554,78,0.9994459833795014,household,sponge
+spoon,3470,2717,93,0.9959654178674352,household,spoon
+spray bottle,380,370,54,0.9815789473684211,household,
+spray can,328,291,51,1.0,household,
+square,11,5,5,0.09090909090909091,other,
+squash,29,25,8,1.0,food_drink,squash
+squirrel,5,4,4,0.8,animals,squirrel
+stair,680,615,213,1.0,furniture_rooms,stair
+stand,383,376,80,1.0,furniture_rooms,
+stapler,187,186,64,0.9893048128342246,household,stapler
+star,105,94,23,0.47619047619047616,outside,
+starfish,44,21,3,0.25,animals,starfish
+statue,204,162,51,0.9901960784313726,household,statue
+steering wheel,3343,3340,40,0.9985043374214777,vehicles,steering_wheel
+step,168,130,68,1.0,furniture_rooms,
+stick,1465,1198,280,0.990443686006826,outside,stick
+sticker,1282,777,176,0.9789391575663027,household,sticker
+sticker sheet,14,14,5,1.0,toys,
+stocking,36,30,2,0.9166666666666666,clothing,
+stool,2741,2109,285,0.9959868661072602,furniture_rooms,stool
+storage unit,63,63,29,1.0,furniture_rooms,
+stove,5025,4817,118,0.9992039800995025,furniture_rooms,
+stovetop,70,60,24,1.0,furniture_rooms,
+strainer,108,107,30,1.0,household,strainer
+strap,342,282,80,1.0,household,strap
+straw,444,349,28,1.0,household,
+strawberry,23,18,8,0.9130434782608695,food_drink,strawberry
+street light,6083,4579,307,0.9998356074305441,outside,
+streetlight,6657,5140,308,0.9974462971308398,outside,streetlight
+string,38,37,19,1.0,household,
+string light,1255,1192,32,0.999203187250996,household,
+stroller,1041,923,129,0.9193083573487032,vehicles,stroller
+suitcase,918,852,172,1.0,household,suitcase
+sun,1170,1168,144,0.9735042735042735,outside,
+sunflower,123,78,13,0.975609756097561,outside,sunflower
+suv,1623,1172,176,1.0,vehicles,
+sweater,12249,10199,429,0.9999183606825047,clothing,sweater
+sweatpants,1495,1299,192,1.0,clothing,
+sweatshirt,7094,6226,302,0.9997180716098111,clothing,
+swing,110,64,16,1.0,outside,swing
+switch,137,121,73,1.0,household,switch
+table,79048,68667,657,0.9992409675134096,furniture_rooms,table
+table runner,11,10,7,1.0,household,
+tablecloth,207,206,49,0.9903381642512077,household,tablecloth
+tablet,2856,2739,393,0.9908963585434174,household,tablet
+tableware,17,14,14,1.0,household,
+tag,411,340,41,1.0,household,tag
+tank top,2259,2114,146,1.0,clothing,
+tape,1635,1605,110,0.998776758409786,household,tape
+tapestry,60,51,13,1.0,household,tapestry
+tarp,77,58,31,1.0,household,tarp
+tattoo,93,93,14,0.9139784946236559,body_parts,tattoo
+teapot,40,40,10,1.0,household,teapot
+teddy bear,658,572,120,0.08054711246200608,animals,teddy_bear
+television,14936,13914,280,0.928093197643278,furniture_rooms,television
+tent,1024,747,42,0.998046875,toys,tent
+text,2944,2131,315,0.1487771739130435,other,
+thermos,1082,1006,137,1.0,household,thermos
+thermostat,420,418,95,0.9976190476190476,household,thermostat
+tiger,582,581,8,0.029209621993127148,animals,tiger
+tile,558,121,25,0.7526881720430108,furniture_rooms,tile
+timer,19,18,11,0.8947368421052632,household,timer
+tissue,1364,1330,168,0.999266862170088,household,
+tissue box,1328,1320,136,0.9984939759036144,household,
+toaster,278,278,65,1.0,household,toaster
+toaster oven,310,310,40,1.0,furniture_rooms,toaster_oven
+toe,80,54,29,1.0,body_parts,toe
+toilet,207,198,68,0.9758454106280193,furniture_rooms,toilet
+toilet paper,975,911,116,0.9989743589743589,household,toilet_paper
+toilet paper roll,85,82,31,1.0,household,
+tomato,45,38,14,0.8444444444444444,food_drink,tomato
+tongs,198,132,23,1.0,household,tongs
+toothbrush,300,285,60,0.9833333333333333,household,toothbrush
+toothpaste,44,43,16,1.0,household,toothpaste
+top,433,413,114,0.9976905311778291,clothing,
+tortilla,8,6,4,1.0,food_drink,tortilla
+tote bag,169,142,39,1.0,household,
+towel,3174,2734,194,1.0,household,towel
+towel rack,23,22,11,1.0,household,towel_rack
+towel ring,16,16,6,1.0,household,
+track,9,9,5,0.5555555555555556,toys,
+tractor,108,106,20,1.0,vehicles,tractor
+train,221,204,29,0.6787330316742082,vehicles,train
+train track,21,20,9,0.5714285714285714,toys,
+trampoline,11,11,3,0.9090909090909091,toys,trampoline
+trash can,9276,7827,527,0.9998921949115999,household,
+tray,1091,853,101,0.998166819431714,household,tray
+tree,182042,64569,480,0.9945671877918283,outside,tree
+triangle,10,9,3,0.9,other,triangle
+tricycle,98,97,12,0.1326530612244898,vehicles,tricycle
+tripod,350,350,59,0.9714285714285714,household,tripod
+truck,1909,1693,239,0.9324253535882661,vehicles,truck
+tube,175,163,35,1.0,household,
+tunnel,12,12,2,0.08333333333333333,toys,
+tupperware,70,43,16,1.0,household,tupperware
+turtle,72,60,25,0.4444444444444444,animals,turtle
+tv stand,419,419,52,1.0,furniture_rooms,
+ukulele,9,9,3,1.0,toys,ukulele
+umbrella,915,592,54,0.994535519125683,household,umbrella
+underwear,10,9,6,1.0,clothing,underwear
+unicorn,75,75,44,0.14666666666666667,animals,
+utensil,447,335,54,1.0,household,
+utensil holder,341,339,31,1.0,household,
+utility pole,1870,1328,87,0.9994652406417113,other,
+vacuum cleaner,464,461,44,0.978448275862069,furniture_rooms,vacuum
+van,1097,983,160,0.9963536918869644,vehicles,van
+vase,1283,1155,97,0.9976617303195635,household,vase
+vegetable,304,244,27,0.9703947368421053,food_drink,vegetable
+vent,1789,1483,188,1.0,furniture_rooms,vent
+vest,317,316,83,0.9936908517350158,clothing,vest
+video game,1663,1647,43,0.0,toys,
+waffle,7,6,3,1.0,other,waffle
+wagon,17,17,6,0.8235294117647058,vehicles,wagon
+walker,54,54,4,0.05555555555555555,household,
+wall decal,3,3,2,0.6666666666666666,other,
+wall hanging,59,49,18,0.9830508474576272,household,
+wallet,974,952,113,1.0,household,wallet
+wardrobe,148,146,25,1.0,furniture_rooms,
+washing machine,159,152,24,0.9937106918238994,furniture_rooms,washing_machine
+watch,11436,10948,413,0.9998251136761105,household,watch
+water,2328,2304,187,0.9828178694158075,food_drink,
+water dispenser,31,31,18,1.0,household,
+water gun,21,20,8,0.23809523809523808,other,
+water table,2,2,1,0.5,other,
+watering can,14,13,6,1.0,household,watering_can
+watermelon,25,15,5,0.88,food_drink,watermelon
+weed,151,65,46,1.0,other,weed
+whale,2,2,2,0.0,animals,whale
+wheel,1678,916,178,0.9833134684147795,household,wheel
+whisk,71,71,11,1.0,household,whisk
+whiteboard,4926,4793,177,0.9993909866017052,household,whiteboard
+window,138326,63301,672,0.9987999363821697,furniture_rooms,window
+window sill,137,137,66,1.0,furniture_rooms,
+wine glass,50,48,6,1.0,other,
+wipe,1,1,1,1.0,household,
+wire,3312,2755,448,1.0,household,wire
+woman,193,163,47,0.44559585492227977,people,woman
+wood,250,164,30,1.0,other,wood
+wood chip,7,7,1,1.0,outside,
+wrapper,3,3,3,1.0,household,
+wreath,70,60,6,0.9857142857142858,household,wreath
+wristband,658,641,159,1.0,clothing,
+yoga mat,4,3,2,1.0,household,
+yogurt,6,3,3,1.0,food_drink,yogurt
+zebra,6,6,3,0.0,animals,zebra

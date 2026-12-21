@@ -1,172 +1,77 @@
-# BabyView Objects — analysis code & reproducibility capsule
+# BabyView Objects: code and reproducibility capsule
 
-Computational reproducibility package for *Characterizing the visual
-representation of objects from the child’s view* (manuscript, 2026).
+Code, de-identified data and a fixed compute environment for *Characterizing the visual representation of objects from
+the child's view* (Yang, Sepuri, Tan, Aw, Frank & Long). This repository follows the Code Ocean capsule layout and is
+the single source for the paper's code and shareable data. The version for the original submission is kept as the git
+tag `submission-2025` (Code Ocean: https://doi.org/10.24433/CO.0860553.v1).
 
-This repository ships analysis source code, a small anonymized demo dataset,
-and a fixed compute environment (Code Ocean capsule). The default demo verifies
-manuscript tables and does **not** require BabyView video or a GPU.
+| | |
+|---|---|
+| `code/` | every script used for the revision: detection and naming with Qwen3.8-27B (`code/annotation/qwen_pilot/`), the VEDB processing (`code/analysis/vedb-1612/`), the comparison datasets (`code/analysis/comparison-datasets/`), human validation (`code/annotation/gold_set/`, `crowd_core182/`, `category_audit/`, `domain_review/`), all analyses and figures (`code/analysis/qwen-open-vocab/`), the original submission's scripts (`code/analysis/manuscript-2026/scripts/`) and the exporter that builds this capsule (`code/analysis/manuscript-2026/revision_capsule/`) |
+| `code/run` | the Reproducible Run: recomputes the statistics and data figures from `data/` and checks every number in the manuscript |
+| `data/` | de-identified tables the analyses read (described in [`data/README.md`](data/README.md)) |
+| `environment/` | Dockerfile and pinned Python packages |
+| `results/` | written by `code/run` |
 
-| Resource | Link |
-|----------|------|
-| GitHub | https://github.com/babyview-project/babyview-objects-manuscript |
-| Code Ocean capsule | https://doi.org/10.24433/CO.0860553.v1 (**provisional DOI** — capsule is under Code Ocean review and may not resolve publicly until accepted) |
-| Detailed reproduction notes | [`REPRODUCING.md`](REPRODUCING.md) |
-| Data & code availability (incl. manuscript text) | [`code/manuscript-2026/DATA_AVAILABILITY.md`](code/manuscript-2026/DATA_AVAILABILITY.md) |
+## Where the data are
 
----
+| Data | Where |
+|---|---|
+| Category-mean embeddings, per-child and per-session counts and embedding sums, format counts, scene statistics, mappings, crowd and gold-set summaries, every result table | this repository, `data/` (CC0) |
+| BabyView videos (2025.2 release) | Databrary, https://www.databrary.org/volume/1882, under the BabyView data-use agreement |
+| VEDB videos | Databrary, https://www.databrary.org/volume/1612 |
+| THINGS, LVIS, ImageNet images | https://osf.io/jum2f, https://www.lvisdataset.org, https://image-net.org (under their own terms) |
+| Object crops from children's views (9,134, screened and checked by a person) | browsable at https://ucsdlearninglabs.org/babyview-objects/ |
+
+Frames, crops, detection boxes and per-box embeddings of BabyView are derived from the videos and are shared only under
+the BabyView data-use agreement. Children appear as `participant_01`..`participant_35` (most recorded hours first),
+video IDs are replaced by codes, and coders by CoderA/CoderB.
 
 ## 1. System requirements
 
-### Software
+- Linux or macOS (Windows through WSL2 or Code Ocean); Python 3.12 (tested 3.12.8); packages in
+  [`environment/requirements.txt`](environment/requirements.txt). No GPU and no non-standard hardware.
+- About 2 GB of free disk for the working copy; 8 GB of RAM.
+- Git LFS (https://git-lfs.com) to fetch the embedding sums (`data/**/sums_dinov3.npz`).
+- The detection, embedding, depth and segmentation scripts in `code/` need the restricted videos and NVIDIA GPUs; they
+  are included so every step can be read and rerun with data access, but the Reproducible Run does not call them.
 
-| Component | Requirement |
-|-----------|-------------|
-| Operating system | macOS or Linux (Windows via WSL2 or Code Ocean) |
-| Python | 3.12.x (tested on **3.12.8**) |
-| Dependencies | [`code/manuscript-2026/requirements-manuscript.txt`](code/manuscript-2026/requirements-manuscript.txt) (numpy, pandas, scipy, matplotlib, seaborn, scikit-learn, jupyter/nbconvert, tqdm, powerlaw) |
+## 2. Installation
 
-### Versions tested
+Code Ocean: open the capsule and press **Reproducible Run** (the environment is built from `environment/`).
 
-| Environment | Details |
-|-------------|---------|
-| Code Ocean base image | `python3.12.8` + Ubuntu 22.04 ([`environment/Dockerfile`](environment/Dockerfile)) |
-| Local desktop | macOS 26 (arm64), Apple M3 Pro, Python 3.12.8 |
-
-### Hardware
-
-- **Default demo (`./code/run`):** no non-standard hardware; a normal laptop/desktop with a few GB of free disk is sufficient.
-- **Optional / out of scope of this capsule:** GPU and restricted BabyView assets are required only to rebuild embeddings from raw crops/video (Stage 0; notebooks **01**, **04**, **08**). Headline statistics for those analyses are already included as CSVs.
-
----
-
-## 2. Installation guide
-
-### Option A — Code Ocean (recommended for reviewers)
-
-1. Open the capsule via the provisional DOI:
-   https://doi.org/10.24433/CO.0860553.v1  
-   (*Provisional:* the capsule is currently under Code Ocean review; the DOI
-   may not resolve publicly until the capsule is accepted/published. Editors
-   and reviewers with a peer-review link can still access the capsule.)
-2. Click **Reproducible Run** (entry point: `code/run`).  
-3. Inspect `/results`.
-
-No local install is required.
-
-### Option B — Local checkout
+Locally (about 2 minutes):
 
 ```bash
+git lfs install
 git clone https://github.com/babyview-project/babyview-objects-manuscript.git
 cd babyview-objects-manuscript
-python3.12 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r code/manuscript-2026/requirements-manuscript.txt
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r environment/requirements.txt
 ```
 
-**Typical install time** on a normal desktop (fresh venv + `pip install`): about
-**1 minute** (measured ≈42 s on an Apple M3 Pro laptop with Python 3.12.8).
-
----
-
-## 3. Demo
-
-The demo dataset is the anonymized shared tree
-[`data/shared_data_manuscript_2026/`](data/shared_data_manuscript_2026/)
-(~11 MB; listed in `MANIFEST.json`).
-
-### Instructions
-
-From the repository (or capsule) root:
+## 3. Demo and expected output
 
 ```bash
-./code/run
+./code/run            # about 10 minutes on 4 cores
+./code/run numbers    # only the number check, under a minute
 ```
 
-Or, if dependencies are already installed:
+`code/run` recomputes the similarity, prevalence, long-tail, RDM, domain-clustering and age statistics from the
+category-level data, redraws the data figures, and then checks every number the manuscript reports
+(`code/analysis/qwen-open-vocab/text_numbers.py`; one row per number, with the table, row and column it comes from, in
+`data/analysis/qwen-open-vocab/results/numbers/text_numbers_spec/`). It ends with the number of values checked and
+none mismatched. Outputs: `results/run_log.txt`, `results/figures/`, `results/tables/`, `results/INDEX.txt`.
 
-```bash
-PIP_INSTALL=0 ./code/run
-```
+## 4. Figures
 
-### Expected output
-
-On success, the run prints `Reproducible run finished successfully.` and writes:
-
-| Path | Contents |
-|------|----------|
-| `results/INDEX.txt` | Index of published result files |
-| `results/run_summary.txt` | Short run mode summary |
-| `results/shared/` | Full copy of `data/shared_data_manuscript_2026/` (71+ files), including main-text CSVs under `results/shared/results_valid129/` |
-
-Example check: open
-`results/shared/results_valid129/bv_things_rdm_comparison_summary_filtered-0.27_valid129.csv`
-and compare values to the manuscript.
-
-### Expected run time (demo)
-
-On a normal desktop, **under 1 minute** after dependencies are installed
-(measured ≈0.4 s for verify + copy on an Apple M3 Pro). Including a fresh
-`pip install` inside `./code/run`, expect about **1–2 minutes** total.
-
-Optional: `RUN_NOTEBOOKS=1` also re-executes notebooks **02**, **03**, and **05**
-from shipped category embeddings. On a normal desktop this is typically a few
-minutes (notebook **05** defaults to 2,000 bootstraps / 5,000 permutations);
-see [`REPRODUCING.md`](REPRODUCING.md).
-
----
-
-## 4. Instructions for use
-
-### Verify manuscript numbers (no recompute)
-
-Compare tables under
-`data/shared_data_manuscript_2026/results_valid129/`
-to the manuscript. No code execution required.
-
-### Regenerate analyses from shipped embeddings
-
-Category-level embedding tables are included under
-`code/manuscript-2026/exemplar_set_embeddings/`. See
-[`code/manuscript-2026/REPRODUCTION.md`](code/manuscript-2026/REPRODUCTION.md)
-for notebook order, figure ↔ file mapping, and environment variables
-(`CATEGORY_SET=valid129|valid85`).
-
-### Run on restricted BabyView data (not in this package)
-
-Rebuilding detections, per-image embeddings, or individual-family RDMs from raw
-video requires BabyView data access (Databrary volume
-https://www.databrary.org/volume/1882 and the project data-use agreement). Those
-steps are documented in
-[`code/manuscript-2026/REPRODUCTION.md`](code/manuscript-2026/REPRODUCTION.md)
-but are outside the default capsule run; corresponding headline CSVs are still
-shipped for verification.
-
----
-
-## Reproduction of quantitative results
-
-See [`REPRODUCING.md`](REPRODUCING.md) and
-[`code/manuscript-2026/REPRODUCTION.md`](code/manuscript-2026/REPRODUCTION.md)
-for the full mapping from manuscript figures/analyses to notebooks and CSVs.
-
----
+Redrawn from `data/`: Fig. 2 (exemplar tiles shown in gray), Fig. 4, Fig. 5 and the data panels of the Supplemental
+figures. Figures that show images from children's homes (Fig. 1A, Fig. 3 and the image panels of the Supplemental
+figures) need the restricted videos and are not redrawn here. Statistics that need per-box data (format shares per
+frame, background removal, the crowd and gold-set scoring) are provided as result tables, and the number check covers
+them.
 
 ## License
 
-| Content | License |
-|---------|---------|
-| Analysis code under `code/` | [MIT](code/LICENSE) (OSI-approved) |
-| Anonymized tables under `data/` | [CC0 1.0](data/LICENSE) |
-
----
-
-## Layout
-
-```text
-code/run                          # Reproducible Run / demo entry point
-code/manuscript-2026/             # notebooks, scripts, requirements
-data/shared_data_manuscript_2026/ # anonymized demo + manuscript tables
-environment/                      # Dockerfile + requirements for Code Ocean
-results/                          # written by code/run
-```
+Code: MIT ([`code/LICENSE`](code/LICENSE)). Data: CC0 1.0 ([`data/LICENSE`](data/LICENSE)). Lato fonts
+(`code/analysis/qwen-open-vocab/fonts/`): SIL Open Font License.

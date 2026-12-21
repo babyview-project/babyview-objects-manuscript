@@ -1,0 +1,2 @@
+shared_frames_both_reviewed,boxes_both,codera_only,coderb_only,box_agreement_f1,name_same,format_same,iou_median
+100,1159,413,150,0.804581742450538,0.8429680759275238,0.9844693701466781,1.0
