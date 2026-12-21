@@ -36,7 +36,7 @@ Assignment
   within each child, so each RA sees every child. Batches: batch 1 is the shared frames
   plus BATCH1_EACH frames per RA; later batches follow in a fixed random order.
 
-Outputs (out/private/, git-ignored: subject ids, dates, frame paths)
+Outputs (out/, git-ignored: subject ids, dates, frame paths)
   frames.csv            one row per sampled frame (opaque frame_uid for the RA bundles)
   sample_summary.json
 
@@ -45,7 +45,7 @@ Usage
   python sample_frames.py --raters CoderB CoderA --pool qwen_t1     # -> frames_qwen_t1.csv
 
 --pool qwen_t1 (2026-10-25): the same design, but only frames the full Qwen run has already annotated at
-temperature 1.0 (every 5th 1 fps frame, ../qwen_pilot run_fullrun.sh + subject runs), in children whose frames
+temperature 1.0 (every 5th 1 fps frame, ../detection run_fullrun.sh + subject runs), in children whose frames
 are all annotated (complete when the sample is drawn). RAs then correct exactly the full run's output.
 Candidate frames per video = the usable frames (edges, v1 gap) that are in the full-run manifest and annotated.
 Inclusion probabilities use those candidate counts. Outputs frames_qwen_t1.csv and sample_summary_qwen_t1.json
@@ -64,7 +64,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "out" / "private"
+OUT = HERE / "out"
 RELEASE = Path("<babyview-data>/2025.2")
 FRAMES_ROOT = RELEASE / "extracted_frames_1fps"
 CONTEXTS = RELEASE / "outputs" / "merged_contexts.csv"
@@ -237,8 +237,8 @@ def assign(s: pd.DataFrame, raters: list[str], rng) -> pd.DataFrame:
     return s
 
 
-QWEN_PRIV = HERE.parent / "qwen_pilot" / "out" / "runs"
-MANIFEST = HERE.parent / "gemini_full_run" / "out" / "private" / "manifest.csv"
+QWEN_PRIV = HERE.parent / "detection" / "out" / "runs"
+MANIFEST = HERE.parent / "gemini_full_run" / "out" / "manifest.csv"
 
 
 def qwen_t1_done() -> dict[str, set[int]]:

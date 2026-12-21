@@ -13,10 +13,10 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
 HERE = Path(__file__).resolve().parent
-Q = HERE.parents[1] / "analysis" / "qwen-open-vocab"
-from domain_review_sens import CDI_KEY, FIXES  # noqa: E402
+Q = HERE.parents[1] / "analysis" / "objects"
+from domain_review_fixes import CDI_KEY, FIXES  # noqa: E402
 # categories excluded before analysis (list kept with the restricted data, not in this capsule)
-EXCLUDED = set((Path(__file__).parents[1] / "crowd_core182" / "excluded_categories.txt").read_text().split()) if (Path(__file__).parents[1] / "crowd_core182" / "excluded_categories.txt").exists() else set()
+EXCLUDED = set((Path(__file__).parents[1] / "crowd_study" / "excluded_categories.txt").read_text().split()) if (Path(__file__).parents[1] / "crowd_study" / "excluded_categories.txt").exists() else set()
 
 INV = {v: k for k, v in CDI_KEY.items()}
 RAS = ["CoderB", "CoderA"]
@@ -27,7 +27,7 @@ SMALL = {"toy", "sports equipment", "musical instrument", "weapon", "plant", "pa
 
 def current(scheme):
     t = "" if scheme == "cdi" else "_things27"
-    d = pd.read_csv(Q / "out" / "private" / f"open_renamed{t}" / "categories.csv", index_col=0).domain
+    d = pd.read_csv(Q / "out" / f"open_renamed{t}" / "categories.csv", index_col=0).domain
     if scheme == "cdi":
         return d.map(lambda v: INV.get(v, v))
     return d.map(lambda v: "none of these" if str(v).startswith("other") else v)

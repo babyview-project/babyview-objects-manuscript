@@ -22,8 +22,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-Q = REPO / "analysis" / "qwen-open-vocab"
-sys.path.insert(0, str(REPO / "annotation" / "qwen_pilot"))
+Q = REPO / "analysis" / "objects"
+sys.path.insert(0, str(REPO / "annotation" / "detection"))
 import qwen_data as qd  # noqa: E402
 
 CDI = {"animals": "animals", "vehicles": "vehicles", "toys": "toys", "food_drink": "food & drink",
@@ -32,7 +32,7 @@ CDI = {"animals": "animals", "vehicles": "vehicles", "toys": "toys", "food_drink
        "other": "none of these"}
 # THINGS high-level categories (Hebart et al., 2019) after folding nested labels into their parent
 # (bird -> animal; fruit, vegetable, dessert -> food; clothing accessory -> clothing;
-#  kitchen appliance -> electronic device; kitchen tool -> tool), as in build_things27_domains.py
+#  kitchen appliance -> electronic device; kitchen tool -> tool), as in things27_domains.py
 THINGS27 = ["animal", "insect", "plant", "body part", "food", "drink", "clothing", "vehicle", "part of car", "furniture",
             "home decor", "container", "electronic device", "office supply", "tool", "toy", "musical instrument",
             "sports equipment", "medical equipment", "weapon", "none of these"]
@@ -40,7 +40,7 @@ THINGS27 = ["animal", "insect", "plant", "body part", "food", "drink", "clothing
 
 def main():
     core = [l.strip() for l in open(REPO / "data" / "included_categories_qwen_core182.txt") if l.strip()]
-    cats = pd.read_csv(Q / "out" / "private" / "open_renamed" / "categories.csv", index_col=0)
+    cats = pd.read_csv(Q / "out" / "open_renamed" / "categories.csv", index_col=0)
     t27 = pd.read_csv(REPO / "data" / "category_domains_things27.csv").set_index("category")
     sense = pd.read_csv(Q / "mapping" / "sense_choices.csv").set_index("category")
     mt = pd.read_csv(Q / "mapping" / "map_things.csv")

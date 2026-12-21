@@ -1,46 +1,68 @@
 #!/usr/bin/env bash
-# Code Ocean Reproducible Run entry point (also runs locally from a checkout: ./code/run).
+# Code Ocean Reproducible Run (also runs locally from a checkout: ./code/run).
 #
-#   ./code/run            statistics, data figures, and a check of every number the manuscript reports (~10 min)
-#   ./code/run numbers    only the number check (under a minute)
+#   ./code/run                       all six notebooks in code/notebooks/, in order (about 15 minutes)
+#   ./code/run 06_number_check       only the named notebooks (the number check alone takes under a minute)
 #
-# code/ and data/ keep the project repository's layout (analysis/, annotation/, data/). The run copies both into one
-# working tree (Code Ocean's /data is read-only), runs code/run_all.sh there, and copies the outputs to results/.
+# code/ and data/ share one folder layout (analysis/, annotation/, data/); the run copies both into a working tree
+# (Code Ocean's /data is read-only), executes each notebook there, and writes to results/:
+#   notebooks/  the executed notebooks (every step's printed output, the figures, key tables)
+#   figures/    the data figures under their names in the paper (Fig2.pdf, FigA8.pdf, ...)
+#   tables/     every result table, recomputed (tables/numbers/: the number check)
 set -euo pipefail
 CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$CODE/.." && pwd)"
 DATA="${DATA_DIR:-$ROOT/data}"
 RESULTS="${RESULTS_DIR:-$ROOT/results}"
 WORK="${WORK_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/babyview_objects.XXXXXX")}"
-export MPLCONFIGDIR="$WORK/.mplconfig" XDG_CACHE_HOME="$WORK/.cache"
-mkdir -p "$RESULTS" "$MPLCONFIGDIR" "$XDG_CACHE_HOME"
+export MPLCONFIGDIR="$WORK/.mplconfig" XDG_CACHE_HOME="$WORK/.cache" PYTHONWARNINGS=ignore
+mkdir -p "$RESULTS"/{notebooks,figures,tables} "$MPLCONFIGDIR" "$XDG_CACHE_HOME"
 
 echo "BabyView Objects: reproducible run"
-echo "  code: $CODE   data: $DATA   results: $RESULTS   working tree: $WORK"
-if [ ! -s "$DATA/analysis/qwen-open-vocab/out/crossdataset_renamed_things27/tables_dinov3.npz" ]; then
-  echo "data/ is missing (or Git LFS files were not pulled: run 'git lfs pull')"; exit 1
+echo "  code: $CODE   data: $DATA   results: $RESULTS"
+if [ ! -s "$DATA/analysis/objects/out/crossdataset_renamed_things27/tables_dinov3.npz" ]; then
+  echo "data/ is missing"; exit 1
 fi
-if head -c 200 "$DATA/analysis/qwen-open-vocab/out/private/open_renamed_things27/sums_dinov3.npz" | grep -q "git-lfs"; then
+if head -c 200 "$DATA/analysis/objects/out/open_renamed_things27/sums_dinov3.npz" | grep -q "git-lfs"; then
   echo "data/**/sums_dinov3.npz are Git LFS pointers: install git-lfs and run 'git lfs pull'"; exit 1
 fi
 cp -R "$CODE/." "$WORK/"
 cp -R "$DATA/." "$WORK/"
-chmod -R u+w "$WORK"                     # /data is read-only on Code Ocean; the copy must be writable
-bash "$WORK/run_all.sh" "$@" 2>&1 | tee "$RESULTS/run_log.txt"
+chmod -R u+w "$WORK"
 
-# outputs: figures, regenerated result tables, the number-check report
-mkdir -p "$RESULTS/figures" "$RESULTS/tables"
-for d in analysis/manuscript-2026/revision_private/manuscript_revision/figures_things27 \
-         analysis/qwen-open-vocab/figures/manuscript_things27; do
-  [ -d "$WORK/$d" ] && find "$WORK/$d" -maxdepth 1 -type f \( -name '*.pdf' -o -name '*.png' \) -exec cp {} "$RESULTS/figures/" \;
+NBS=("$@"); [ ${#NBS[@]} -gt 0 ] || NBS=(01_validation 02_frequency 03_exemplars 04_structure 05_children_and_age 06_number_check)
+for nb in "${NBS[@]}"; do
+  nb="${nb%.ipynb}"
+  echo; echo "== $nb"
+  python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
+    --output-dir "$RESULTS/notebooks" "$WORK/notebooks/$nb.ipynb" 2>&1 | grep -v "^\[NbConvertApp\] Writing" || true
+  [ -s "$RESULTS/notebooks/$nb.ipynb" ] || { echo "$nb failed"; exit 1; }
 done
-cp -a "$WORK/analysis/qwen-open-vocab/results/." "$RESULTS/tables/"
+
+# figures under their names in the paper; recomputed result tables
+python - "$WORK" "$RESULTS" <<'PY'
+import shutil, sys
+from pathlib import Path
+w, r = Path(sys.argv[1]), Path(sys.argv[2])
+F, F2 = "analysis/figures/manuscript_things27", "analysis/objects/figures/manuscript_things27"
+FINAL = {"Fig2": f"{F}/main_fig2_frequency", "Fig4": f"{F}/figS_rdm_all_bv", "Fig5": f"{F}/main_fig4_structure",
+         "FigA1": f"{F2}/figS_category_pr", "FigA2": f"{F2}/figS_crowd_precision", "FigA3": f"{F}/figS_long_tail_vedb",
+         "FigA4": f"{F}/figS_bv_vs_vedb", "FigA8": f"{F}/fig_similarity_by_category",
+         "FigA13a": f"{F}/figS_domain_clustering_values", "FigA13b": f"{F2}/fig6c_real_only_by_domain",
+         "FigA14": f"{F}/main_fig_breadth", "FigA15": f"{F2}/fig7_top_children_rdms"}
+for name, src in FINAL.items():
+    for ext in (".pdf", ".png"):
+        if (w / (src + ext)).exists():
+            shutil.copy2(w / (src + ext), r / "figures" / (name + ext))
+shutil.copytree(w / "analysis/objects/results", r / "tables", dirs_exist_ok=True)
+PY
 {
   echo "BabyView Objects capsule results ($(date -u +%Y-%m-%dT%H:%MZ))"
-  echo "run_log.txt: full log; the last lines report the number check"
-  echo "figures/: data figures; tables/: result tables (tables/numbers/: the number check)"
+  echo "notebooks/: executed notebooks; figures/: data figures by their names in the paper; tables/: result tables"
   echo
-  find "$RESULTS" -type f -not -name INDEX.txt | sed "s|^$RESULTS/||" | sort
+  find "$RESULTS" -type f -not -name INDEX.txt -not -path "*/tables/*" | sed "s|^$RESULTS/||" | sort
+  echo "tables/: $(find "$RESULTS/tables" -type f | wc -l) files"
 } > "$RESULTS/INDEX.txt"
 [ -n "${WORK_DIR:-}" ] || rm -rf "$WORK"
+grep -h "numbers;" "$RESULTS"/notebooks/06_number_check.ipynb 2>/dev/null | head -1 | sed 's/^ *"//; s/\\n",\?$//' || true
 echo "Reproducible run finished. See results/INDEX.txt"
