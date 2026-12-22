@@ -1,68 +1,51 @@
 #!/usr/bin/env bash
-# Code Ocean Reproducible Run (also runs locally from a checkout: ./code/run).
+# Code Ocean Reproducible Run (entry point). Also runs locally from a checkout: ./code/run
 #
-#   ./code/run                       all six notebooks in code/notebooks/, in order (about 15 minutes)
-#   ./code/run 06_number_check       only the named notebooks (the number check alone takes under a minute)
+#   ./code/run                    all six notebooks, in order (about 8 minutes)
+#   ./code/run 06_number_check    only the named notebooks (the number check alone: under a minute)
 #
-# code/ and data/ share one folder layout (analysis/, annotation/, data/); the run copies both into a working tree
-# (Code Ocean's /data is read-only), executes each notebook there, and writes to results/:
-#   notebooks/  the executed notebooks (every step's printed output, the figures, key tables)
-#   figures/    the data figures under their names in the paper (Fig2.pdf, FigA8.pdf, ...)
-#   tables/     every result table, recomputed (tables/numbers/: the number check)
+# Reads data/ (read-only), writes results/:
+#   notebooks/          the executed notebooks, with every table and figure they show
+#   figures/            the data figures, under their names in the paper (Fig2.pdf, FigA8.pdf, ...)
+#   tables/             every recomputed result table, one folder per notebook
+#   number_check.csv    each number in the manuscript, its table and whether it matches
 set -euo pipefail
 CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$CODE/.." && pwd)"
-DATA="${DATA_DIR:-$ROOT/data}"
-RESULTS="${RESULTS_DIR:-$ROOT/results}"
-WORK="${WORK_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/babyview_objects.XXXXXX")}"
-export MPLCONFIGDIR="$WORK/.mplconfig" XDG_CACHE_HOME="$WORK/.cache" PYTHONWARNINGS=ignore
-mkdir -p "$RESULTS"/{notebooks,figures,tables} "$MPLCONFIGDIR" "$XDG_CACHE_HOME"
+export BVO_DATA="${BVO_DATA:-$ROOT/data}" BVO_RESULTS="${BVO_RESULTS:-$ROOT/results}"
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/bvo_mplconfig" XDG_CACHE_HOME="${TMPDIR:-/tmp}/bvo_cache" PYTHONWARNINGS=ignore
+mkdir -p "$BVO_RESULTS/notebooks" "$MPLCONFIGDIR" "$XDG_CACHE_HOME"
 
-echo "BabyView Objects: reproducible run"
-echo "  code: $CODE   data: $DATA   results: $RESULTS"
-if [ ! -s "$DATA/analysis/objects/out/crossdataset_renamed_things27/tables_dinov3.npz" ]; then
-  echo "data/ is missing"; exit 1
-fi
-if head -c 200 "$DATA/analysis/objects/out/open_renamed_things27/sums_dinov3.npz" | grep -q "git-lfs"; then
-  echo "data/**/sums_dinov3.npz are Git LFS pointers: install git-lfs and run 'git lfs pull'"; exit 1
-fi
-cp -R "$CODE/." "$WORK/"
-cp -R "$DATA/." "$WORK/"
-chmod -R u+w "$WORK"
+echo "BabyView Objects: Reproducible Run"
+echo "  code: $CODE"; echo "  data: $BVO_DATA"; echo "  results: $BVO_RESULTS"
 
+echo; echo "[1/3] Checking data/ against data/MANIFEST.json"
+(cd "$CODE" && python -m bvobjects.manifest)
+
+echo; echo "[2/3] Running the notebooks"
 NBS=("$@"); [ ${#NBS[@]} -gt 0 ] || NBS=(01_validation 02_frequency 03_exemplars 04_structure 05_children_and_age 06_number_check)
 for nb in "${NBS[@]}"; do
   nb="${nb%.ipynb}"
-  echo; echo "== $nb"
-  python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
-    --output-dir "$RESULTS/notebooks" "$WORK/notebooks/$nb.ipynb" 2>&1 | grep -v "^\[NbConvertApp\] Writing" || true
-  [ -s "$RESULTS/notebooks/$nb.ipynb" ] || { echo "$nb failed"; exit 1; }
+  printf '  %-22s' "$nb"; t0=$SECONDS
+  (cd "$CODE/notebooks" && python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
+     --output-dir "$BVO_RESULTS/notebooks" "$nb.ipynb" > "$BVO_RESULTS/notebooks/$nb.log" 2>&1) \
+     || { echo "failed (see results/notebooks/$nb.log)"; tail -20 "$BVO_RESULTS/notebooks/$nb.log"; exit 1; }
+  rm -f "$BVO_RESULTS/notebooks/$nb.log"; echo "done ($((SECONDS - t0)) s)"
 done
 
-# figures under their names in the paper; recomputed result tables
-python - "$WORK" "$RESULTS" <<'PY'
-import shutil, sys
-from pathlib import Path
-w, r = Path(sys.argv[1]), Path(sys.argv[2])
-F, F2 = "analysis/figures/manuscript_things27", "analysis/objects/figures/manuscript_things27"
-FINAL = {"Fig2": f"{F}/main_fig2_frequency", "Fig4": f"{F}/figS_rdm_all_bv", "Fig5": f"{F}/main_fig4_structure",
-         "FigA1": f"{F2}/figS_category_pr", "FigA2": f"{F2}/figS_crowd_precision", "FigA3": f"{F}/figS_long_tail_vedb",
-         "FigA4": f"{F}/figS_bv_vs_vedb", "FigA8": f"{F}/fig_similarity_by_category",
-         "FigA13a": f"{F}/figS_domain_clustering_values", "FigA13b": f"{F2}/fig6c_real_only_by_domain",
-         "FigA14": f"{F}/main_fig_breadth", "FigA15": f"{F2}/fig7_top_children_rdms"}
-for name, src in FINAL.items():
-    for ext in (".pdf", ".png"):
-        if (w / (src + ext)).exists():
-            shutil.copy2(w / (src + ext), r / "figures" / (name + ext))
-shutil.copytree(w / "analysis/objects/results", r / "tables", dirs_exist_ok=True)
-PY
+echo; echo "[3/3] Writing results/INDEX.txt"
 {
-  echo "BabyView Objects capsule results ($(date -u +%Y-%m-%dT%H:%MZ))"
-  echo "notebooks/: executed notebooks; figures/: data figures by their names in the paper; tables/: result tables"
+  echo "BabyView Objects: results of the Reproducible Run ($(date -u +%Y-%m-%dT%H:%MZ))"
+  echo "notebooks/: the executed notebooks; figures/: data figures by their names in the paper;"
+  echo "tables/: recomputed result tables; number_check.csv: every number in the manuscript against its table"
   echo
-  find "$RESULTS" -type f -not -name INDEX.txt -not -path "*/tables/*" | sed "s|^$RESULTS/||" | sort
-  echo "tables/: $(find "$RESULTS/tables" -type f | wc -l) files"
-} > "$RESULTS/INDEX.txt"
-[ -n "${WORK_DIR:-}" ] || rm -rf "$WORK"
-grep -h "numbers;" "$RESULTS"/notebooks/06_number_check.ipynb 2>/dev/null | head -1 | sed 's/^ *"//; s/\\n",\?$//' || true
-echo "Reproducible run finished. See results/INDEX.txt"
+  (cd "$BVO_RESULTS" && find . -type f -not -name INDEX.txt | sed 's|^\./||' | sort)
+} > "$BVO_RESULTS/INDEX.txt"
+if [ -s "$BVO_RESULTS/number_check.csv" ]; then
+  python - "$BVO_RESULTS/number_check.csv" <<'PY'
+import sys, pandas as pd
+e = pd.read_csv(sys.argv[1])
+print(f"Number check: {len(e)} numbers in the manuscript; {int(e.matches.sum())} match their source table")
+PY
+fi
+echo "Reproducible Run finished. See results/INDEX.txt"

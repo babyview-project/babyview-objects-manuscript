@@ -1,1 +1,2 @@
-Put the manuscript's .tex files here (results.tex, methods.tex, supplemental.tex, dataset_table_revision.tex) and `notebooks/06_number_check.ipynb` also checks that every number still appears in the text.
+Put the manuscript's .tex files here (results.tex, methods.tex, supplemental.tex, dataset_table_revision.tex) and
+notebook 06 also checks that every number's anchor text still occurs in the manuscript.

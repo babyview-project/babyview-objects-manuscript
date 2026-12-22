@@ -1,0 +1,41 @@
+file,source_script,description
+precomputed/numbers/numbers_other.csv,pipeline/analysis/objects/numbers_table.py,"dataset sizes, frame and box counts, validation summaries and other single numbers, each with its source"
+precomputed/numbers/results_fill_bv828.csv,pipeline/analysis/objects/numbers_children_crowd.py,open-vocabulary (828-category) counts
+precomputed/numbers/results_fill_children_domains.csv,pipeline/analysis/objects/numbers_children_crowd.py,per-child domain clustering summaries
+precomputed/numbers/results_fill_crowd_threshold.csv,pipeline/analysis/objects/numbers_children_crowd.py,main results under the stricter crowd rule (.70)
+precomputed/data/data_text_checks.csv,pipeline/analysis/objects/numbers_methods.py,"counts quoted in Methods (frames, boxes, categories)"
+precomputed/data/external_dataset_sizes.csv,pipeline/analysis/objects/numbers_methods.py,"images and categories of THINGS, ImageNet, LVIS"
+precomputed/data/bodypart_boxes.csv,pipeline/analysis/objects/numbers_methods.py,body-part boxes left out
+precomputed/data/bv_age_range_by_child.csv,pipeline/analysis/objects/numbers_methods.py,"age range per child (months, rounded)"
+precomputed/data/crowd_raters_per_group.csv,pipeline/analysis/objects/numbers_methods.py,crowd raters per rating group
+precomputed/data/domain_changes_things27_main.csv,pipeline/analysis/objects/numbers_methods.py,THINGS-27 domain decisions on the main set
+precomputed/data/things_toy_concepts_main.csv,pipeline/analysis/objects/numbers_methods.py,THINGS concepts that are toys
+precomputed/validation/gold_set_scorecard.csv,pipeline/annotation/gold_set/scorecard_uncertainty.py,"gold-set precision, recall, name and format agreement (+-1 SE)"
+precomputed/validation/gold_set_frames.csv,pipeline/annotation/gold_set/sample_frames.py,the gold-set frames (coded child and video IDs)
+precomputed/validation/crowd_categories.csv,pipeline/annotation/crowd_study/score_ratings.py,crowd ratings per category
+precomputed/validation/detection_temperature.csv,pipeline/annotation/detection/sampling_temperature.py,Qwen at two temperatures
+precomputed/validation/format_classifier_bv.csv,pipeline/analysis/objects/format_classifier.py,Qwen's format labels against people's
+precomputed/validation/domain_decisions.csv,pipeline/annotation/domain_review/make_domain_decisions.py,coders' THINGS-27 domain decisions
+precomputed/frequency/prevalence_spearman.csv,pipeline/analysis/objects/controls.py,rank correlation of prevalence between datasets
+precomputed/formats/format_prevalence.csv,pipeline/analysis/objects/crossdataset_notebook.py,"share of real, toy, picture, screen per dataset"
+precomputed/formats/format_depicted_by_domain.csv,pipeline/analysis/objects/crossdataset_notebook.py,depicted share per domain
+precomputed/formats/depiction_gap_bv_vs_vedb.csv,pipeline/analysis/objects/crossdataset_notebook.py,"depicted share per category, BabyView and VEDB"
+precomputed/formats/most_depicted_categories.csv,pipeline/analysis/objects/detection_panels.py,the most-depicted categories (Supplemental Fig. A6)
+precomputed/similarity/similarity_count_matched.csv,pipeline/analysis/objects/similarity_frequency_check.py,similarity with exemplar counts matched across datasets
+precomputed/similarity/background_shift_summary.csv,pipeline/analysis/objects/background_shift.py,similarity after background removal
+precomputed/similarity/background_shift_adjusted.csv,pipeline/analysis/objects/background_shift.py,"the same, adjusted"
+precomputed/similarity/blur_control.csv,pipeline/analysis/objects/blur_control.py,similarity and clustering after blurring the comparison images
+precomputed/similarity/blur_control_differences.csv,pipeline/analysis/objects/blur_control.py,"the same, differences"
+precomputed/structure/pairwise_rdm_correlations.csv,pipeline/analysis/objects/crossdataset_notebook.py,RDM agreement between every pair of datasets
+precomputed/structure/perm_rdm_null.csv,pipeline/analysis/objects/controls.py,RDM agreement under shuffled category labels
+precomputed/structure/cluster_strength.csv,pipeline/analysis/objects/crossdataset_notebook.py,domain clustering per dataset (THINGS-27 domains)
+precomputed/structure/cluster_strength_differences.csv,pipeline/analysis/objects/crossdataset_notebook.py,"the same, BabyView minus each dataset"
+precomputed/structure/cluster_strength_by_domain.csv,pipeline/analysis/objects/crossdataset_notebook.py,domain clustering per domain
+precomputed/structure/cluster_strength_by_domain_differences.csv,pipeline/analysis/objects/crossdataset_notebook.py,"the same, BabyView minus each dataset"
+precomputed/structure/cluster_strength_by_domain_real.csv,pipeline/analysis/objects/crossdataset_notebook.py,"per-domain clustering, real objects only (Supplemental Fig. A13b)"
+precomputed/structure/cluster_strength_by_domain_real_differences.csv,pipeline/analysis/objects/crossdataset_notebook.py,"the same, differences"
+precomputed/structure/background_removed_clustering.csv,pipeline/analysis/objects/background_removed_structure.py,domain clustering after background removal
+precomputed/structure/background_removed_differences.csv,pipeline/analysis/objects/background_removed_structure.py,"the same, differences"
+precomputed/structure/cluster_strength_cdi.csv,pipeline/analysis/objects/crossdataset_notebook.py,domain clustering per dataset (CDI domains)
+precomputed/structure/cluster_strength_cdi_differences.csv,pipeline/analysis/objects/crossdataset_notebook.py,"the same, differences"
+precomputed/structure/text_checks.csv,pipeline/analysis/objects/numbers_structure.py,category counts and correlations quoted in the structure section

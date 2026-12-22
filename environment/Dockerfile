@@ -3,7 +3,7 @@ FROM registry.codeocean.com/codeocean/py-r:python3.12.8-R4.4.2-JupyterLab4.3.5-R
 
 ARG DEBIAN_FRONTEND=noninteractive
 
-# Keep in sync with environment/requirements.txt (a copy is in code/requirements.txt for local runs)
+# Python packages: environment/requirements.txt (local runs install the same file)
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt \
     && rm -f /tmp/requirements.txt
