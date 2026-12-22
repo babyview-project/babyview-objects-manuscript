@@ -64,6 +64,7 @@ TRANSFORMS = {
     "neg": lambda v: -v, "neg_x100": lambda v: -v * 100, "abs": abs, "x12": lambda v: v * 12, "inv": lambda v: 1 / v,
     "one_minus_x100": lambda v: (1 - v) * 100, "div1e3": lambda v: v / 1e3, "div1e6": lambda v: v / 1e6, "frames_to_hours": lambda v: v * 5 / 3600,
     "spearman_brown4": lambda r: 4 * r / (1 + 3 * r),
+    "from_181": lambda v: 181 - v,          # agreements = 181 rated categories minus disagreements
 }
 
 
