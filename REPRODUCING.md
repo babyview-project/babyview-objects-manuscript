@@ -23,7 +23,7 @@ data/: 59 files checked against MANIFEST.json; 0 problems
   06_number_check       done (2 s)
 
 [3/3] Writing results/INDEX.txt
-Number check: 380 numbers in the manuscript; 380 match their source table
+Number check: 372 numbers in the manuscript; 372 match their source table
 ```
 
 ## Trace one number from the text

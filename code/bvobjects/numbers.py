@@ -2,7 +2,7 @@
 
 Spec: code/number_check/*.csv (one file per part of the manuscript), one row per number in the text:
   id         stable key, e.g. p2.depth.ratio_spec  (unique across all spec files)
-  file       results.tex | methods.tex | supplemental.tex | dataset_table_revision.tex
+  file       results.tex | methods.tex | supplemental.tex
   anchor     a short verbatim snippet of the .tex next to the number (locates it; checked to occur in the file)
   text       the number exactly as printed, without LaTeX: ".77", "1,430", "76", "-28", "<.001", "2.1";
              "n.s." (the value must be a p or q value >= .05)
