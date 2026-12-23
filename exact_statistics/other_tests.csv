@@ -1,0 +1,41 @@
+group,test,estimate [95% CI],z,p,q,equivalence or noninferiority p
+"Change with age (per year), category frequency: 139 windows, 32 children; equivalence test",power-law exponent,"-.036 [-.137, .066]",-.69,.49,.61,.00076
+"Change with age (per year), category frequency: 139 windows, 32 children; equivalence test",share of the ten most frequent categories,".003 [-.026, .031]",.18,.86,.86,.00051
+"Change with age (per year), category frequency: 139 windows, 32 children; equivalence test",agreement with the other children (ρ),"-.040 [-.067, -.014]",-2.98,.0029,.014,5.8e-6
+"Change with age (per year), category frequency: 139 windows, 32 children; equivalence test",agreement with VEDB (ρ),"-.017 [-.048, .014]",-1.06,.29,.48,7.2e-8
+"Change with age (per year), category frequency: 139 windows, 32 children; equivalence test",share of depictions,".017 [-.002, .036]",1.74,.081,.20,.00034
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",animal,".003 [-.005, .011]",.64,.52,.99,
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",food,".002 [.000, .005]",1.89,.059,.27,
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",clothing,"-.004 [-.017, .009]",-.63,.53,.99,
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",furniture,".000 [-.014, .014]",-.01,.99,.99,
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",home decor,"-.007 [-.036, .022]",-.47,.64,.99,
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",container,".001 [-.030, .032]",.06,.96,.99,
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",tool,"-.001 [-.009, .007]",-.18,.85,.99,
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",electronic device,"-.001 [-.015, .013]",-.17,.86,.99,
+"Change with age (per year), each domain's share of detections: 139 windows, 32 children",vehicle,".009 [.002, .016]",2.69,.0071,.064,
+"Change with age (per year), category structure: 78 windows, 22 children; equivalence test",domain clustering (Δ/SD),".026 [-.058, .109]",.60,.55,.55,2.2e-5
+"Change with age (per year), category structure: 78 windows, 22 children; equivalence test",domain clustering minus THINGS's,".029 [-.043, .100]",.78,.43,.54,1.2e-6
+"Change with age (per year), category structure: 78 windows, 22 children; equivalence test",agreement with the other children (ρ),"-.020 [-.046, .006]",-1.51,.13,.54,5.2e-10
+"Change with age (per year), category structure: 78 windows, 22 children; equivalence test",agreement with VEDB (ρ),"-.012 [-.035, .012]",-.97,.33,.54,1.3e-13
+"Change with age (per year), category structure: 78 windows, 22 children; equivalence test",agreement with THINGS (ρ),"-.007 [-.023, .010]",-.80,.42,.54,2.2e-30
+"The same with windows of at least 75 categories: 122 windows, 29 children",domain clustering (Δ/SD),"-.019 [-.089, .052]",-.51,.61,.85,
+"The same with windows of at least 75 categories: 122 windows, 29 children",domain clustering minus THINGS's,".011 [-.042, .064]",.41,.68,.85,
+"The same with windows of at least 75 categories: 122 windows, 29 children",agreement with the other children (ρ),"-.025 [-.047, -.004]",-2.31,.021,.10,
+"The same with windows of at least 75 categories: 122 windows, 29 children",agreement with VEDB (ρ),"-.009 [-.034, .016]",-.67,.50,.85,
+"The same with windows of at least 75 categories: 122 windows, 29 children",agreement with THINGS (ρ),".000 [-.012, .013]",.05,.96,.96,
+"BabyView (all formats) minus each dataset, overall Δ/SD; noninferiority test",VEDB,".06 [-.06, .18]",,.32,.32,7.0e-6
+"BabyView (all formats) minus each dataset, overall Δ/SD; noninferiority test",LVIS,".31 [.13, .48]",,.0004,.0016,1.1e-8
+"BabyView (all formats) minus each dataset, overall Δ/SD; noninferiority test",THINGS,".13 [-.04, .30]",,.13,.17,5.0e-5
+"BabyView (all formats) minus each dataset, overall Δ/SD; noninferiority test",ImageNet,".17 [-.02, .36]",,.078,.16,6.8e-5
+"BabyView (real objects only) minus each dataset, overall Δ/SD; noninferiority test",VEDB,"-.10 [-.23, .02]",,.096,.29,.055
+"BabyView (real objects only) minus each dataset, overall Δ/SD; noninferiority test",LVIS,".15 [-.04, .34]",,.14,.29,.00018
+"BabyView (real objects only) minus each dataset, overall Δ/SD; noninferiority test",THINGS,"-.03 [-.22, .15]",,.72,.95,.034
+"BabyView (real objects only) minus each dataset, overall Δ/SD; noninferiority test",ImageNet,".01 [-.20, .22]",,.95,.95,.023
+"BabyView (depicted exemplars only, 132 categories) minus each dataset, overall Δ/SD; noninferiority test",VEDB,"-.07 [-.24, .10]",,.42,.44,.063
+"BabyView (depicted exemplars only, 132 categories) minus each dataset, overall Δ/SD; noninferiority test",LVIS,".21 [-.02, .45]",,.069,.27,.00022
+"BabyView (depicted exemplars only, 132 categories) minus each dataset, overall Δ/SD; noninferiority test",THINGS,".08 [-.12, .27]",,.44,.44,.0021
+"BabyView (depicted exemplars only, 132 categories) minus each dataset, overall Δ/SD; noninferiority test",ImageNet,".15 [-.07, .36]",,.17,.34,.00061
+"BabyView minus each dataset, overall Δ/SD, stricter rule (36 categories)",VEDB,".01 [-.37, .33]",,.93,,
+"BabyView minus each dataset, overall Δ/SD, stricter rule (36 categories)",LVIS,".11 [-.53, .71]",,.78,,
+"BabyView minus each dataset, overall Δ/SD, stricter rule (36 categories)",THINGS,"-.06 [-.67, .53]",,.77,,
+"BabyView minus each dataset, overall Δ/SD, stricter rule (36 categories)",ImageNet,".31 [-.38, .93]",,.38,,

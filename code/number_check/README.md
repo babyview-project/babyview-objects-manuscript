@@ -11,7 +11,7 @@ value up in its table, rounds it to the decimals printed and compares. The resul
 | `part3.csv` | Results: category geometry, domain clustering, individual children and age; SI 1.5 and 1.6 |
 | `checklist.csv` | the full test statistics (exact p, effect sizes, intervals, equivalence tests, Bayes factors) in any section |
 
-Supplemental Tables A1 to A4 are not listed row by row: `06_exact_statistics` writes them straight from the result tables.
+The tables in `exact_statistics/` are not listed row by row: `06_exact_statistics` writes them straight from the result tables.
 Design constants (0.2 Hz, 10,000 draws) and values cited from other papers are not listed either.
 
 ## Columns

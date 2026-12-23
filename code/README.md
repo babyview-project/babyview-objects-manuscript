@@ -14,7 +14,7 @@ it reproduces and lists its steps; the analysis code is in the notebook itself, 
 | `03_exemplars` | `similarity_categorywise.csv`, `similarity_by_domain.csv`, `similarity_summary.csv`, `similarity_everyday_vs_curated.csv`, `depiction_similarity_vs_rdm.csv`, `everyday_vs_curated_ttest.csv`, `format_tests.csv` | A7 |
 | `04_structure` | `clustering_strength.csv`, `clustering_differences.csv`, `clustering_noninferiority.csv`, `masking_equivalence.csv`, `rdm_agreement_bv.csv`, `rdm_agreement_differences.csv`, `clustering_by_format.csv`, `fig5_clustering.csv`, `fig5_clustering_by_domain.csv`, `fig5_agreement.csv`, `clustering_depicted_vs_datasets.csv`, `clustering_795_categories.csv`, `clustering_by_format_564_categories.csv` | 4, 5, A12a, A12b, A13 |
 | `05_children_and_age` | `children_rdm_stats.csv`, `children_rdm_pairs.csv`, `age_windows.csv`, `age_slopes.csv` (and `_min75_categories` versions), `children_vs_things_ttest.csv`, `age_tests.csv` | A14 |
-| `06_exact_statistics` | `table_A1.csv` to `table_A4.csv` and `si_tables.tex` (Supplemental Tables A1 to A4) | |
+| `06_exact_statistics` | `domain_differences.csv`, `domain_differences_real_objects.csv`, `individual_children.csv`, `other_tests.csv` (copies in `exact_statistics/`) | |
 | `07_number_check` | `results/number_check.csv` | |
 
 Every random draw has a fixed seed (stated in the notebook), so a rerun gives the same tables.

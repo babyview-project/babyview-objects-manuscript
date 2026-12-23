@@ -42,7 +42,7 @@ Outputs are in `results/figures/` and `results/tables/`, named by their number i
 | Supplemental Fig. A12 | `FigA12a`, `FigA12b` | `04_structure`, section 5 |
 | Supplemental Fig. A13 | `FigA13` | `04_structure`, section 6 |
 | Supplemental Fig. A14 | `FigA14` | `05_children_and_age` |
-| Supplemental Tables A1 to A4 | `06_exact_statistics/table_A1.csv` to `table_A4.csv`, `si_tables.tex` | `06_exact_statistics` |
+| Ranges in the text (e.g., all q ≥ .53) | `06_exact_statistics/`: four tables, also in `exact_statistics/` | `06_exact_statistics` |
 | Figs. 1, 3; Supplemental Figs. A5, A6, A8 to A11, A15 | not made here: they show images from children's homes | `code/pipeline/`, step 6 |
 
 In Fig. 5C and Supplemental Fig. A12, dots are the units behind each bar: domains in Fig. 5C, categories in Fig. A12

@@ -22,6 +22,7 @@ number in the text against the table it comes from. The version for the original
 | see how a result was computed | the notebook for that part of the paper (section 3) |
 | find the file behind a figure or table | "Which file makes which figure and table" in [`REPRODUCING.md`](REPRODUCING.md) |
 | trace a number from the text | "Trace one number from the text" in [`REPRODUCING.md`](REPRODUCING.md) |
+| look up the exact p or q behind a range in the text | [`exact_statistics/`](exact_statistics/README.md) |
 | use the category data yourself | [`data/README.md`](data/README.md) |
 
 ## Layout
@@ -34,6 +35,7 @@ number in the text against the table it comes from. The version for the original
 | `code/number_check/` | every number the manuscript reports, with the table, row and column it comes from |
 | `code/pipeline/` | the scripts that made `data/` from the videos (restricted data; not run here) |
 | `data/` | de-identified category-level data, and result tables from the restricted pipeline ([`data/README.md`](data/README.md)) |
+| `exact_statistics/` | every value behind the ranges in the text (e.g., all q ≥ .53), as four tables ([`exact_statistics/README.md`](exact_statistics/README.md)) |
 | `environment/` | Dockerfile and pinned Python packages |
 
 ## Where the data are
@@ -82,7 +84,7 @@ pip install -r environment/requirements.txt
 | `03_exemplars` | Results: children's exemplars against each dataset's; SI 1.4 | Supplemental Fig. A7 |
 | `04_structure` | Results: category geometry and domain clustering; SI 1.5 | Figs. 4, 5; Supplemental Figs. A12, A13 |
 | `05_children_and_age` | Results: individual children; SI 1.5: children and age | Supplemental Fig. A14 |
-| `06_exact_statistics` | SI 1.8: exact values of the tests the text gives as ranges | Supplemental Tables A1 to A4 |
+| `06_exact_statistics` | exact values of the tests the text gives as ranges | the tables in `exact_statistics/` |
 | `07_number_check` | every number in the text | |
 
 Expected output, in `results/`: `notebooks/` (the executed notebooks), `figures/` (the figures above, as PDF and PNG,

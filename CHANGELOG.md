@@ -4,7 +4,8 @@
 
 - **Statistics in full.** Exact p values, effect sizes and 95% intervals for the tests in the text; equivalence and
   noninferiority tests and Bayes factors for results that were not significant (notebooks 02 to 05, `bvobjects/stats.py`).
-- **Exact values of grouped tests.** New notebook `06_exact_statistics` writes Supplemental Tables A1 to A4. The number
+- **Exact values of grouped tests.** Where the text gives a range for several tests, `exact_statistics/` lists each value; the new
+  notebook `06_exact_statistics` makes these tables. The number
   check is now notebook `07_number_check`.
 - **Figures show the data behind the bars.** Fig. 5C: one dot per domain. Supplemental Fig. A12: one dot per category.
 - **Figure numbers follow the paper.** Supplemental figures from A8 on moved down by one (the former A13a and A13b are now
