@@ -1,13 +1,13 @@
 # Exact statistics
 
-Some sentences in the paper summarize several tests with a range, such as "all q ≥ .53". These tables list each test.
+Some sentences in the paper give only an interval, or summarize several tests with a range, such as "all q ≥ .53". These tables list each test.
 
 | File | Tests | Ranges it covers |
 |---|---|---|
 | `domain_differences.csv` | BabyView minus each dataset within each of the nine domains, 150 categories, with all formats and with real objects only | SI 1.5, "Individual domains"; Supplemental Fig. A12A |
 | `domain_differences_real_objects.csv` | the same on the 136 categories every dataset has as real objects, and BabyView with all formats minus real objects only | SI 1.5; Supplemental Fig. A12B |
 | `individual_children.csv` | each of the 18 children against THINGS on the same categories, and the permutation test of each domain | Results, individual children; Supplemental Fig. A14 |
-| `other_tests.csv` | change with age in category frequencies, domain shares and category structure; noninferiority tests; the stricter .70 category rule | Results; Methods, "Statistical inference"; SI 1.1, 1.2 and 1.5 |
+| `other_tests.csv` | change with age in category frequencies, domain shares and category structure; noninferiority tests; the stricter .70 category rule; CDI domains; masked backgrounds; image sharpness | Results; Methods, "Statistical inference"; SI 1.1, 1.2 and 1.5 to 1.7 |
 
 ## Reading the tables
 

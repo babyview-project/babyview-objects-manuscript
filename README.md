@@ -89,7 +89,7 @@ pip install -r environment/requirements.txt
 
 Expected output, in `results/`: `notebooks/` (the executed notebooks), `figures/` (the figures above, as PDF and PNG,
 named as in the paper), `tables/` (every recomputed table, one folder per notebook), `number_check.csv`. The run ends
-with "Number check: 594 numbers in the manuscript; 594 match their source table".
+with "Number check: 463 numbers in the manuscript; 463 match their source table".
 
 ## 4. What is not rerun here
 

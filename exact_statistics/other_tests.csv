@@ -39,3 +39,16 @@ group,test,estimate [95% CI],z,p,q,equivalence or noninferiority p
 "BabyView minus each dataset, overall Δ/SD, stricter rule (36 categories)",LVIS,".11 [-.53, .71]",,.78,,
 "BabyView minus each dataset, overall Δ/SD, stricter rule (36 categories)",THINGS,"-.06 [-.67, .53]",,.77,,
 "BabyView minus each dataset, overall Δ/SD, stricter rule (36 categories)",ImageNet,".31 [-.38, .93]",,.38,,
+"Backgrounds masked minus original boxes, overall Δ/SD (146 categories); equivalence test",BabyView,".04 [-.07, .16]",,.48,.97,.0043
+"Backgrounds masked minus original boxes, overall Δ/SD (146 categories); equivalence test",VEDB,".03 [-.12, .18]",,.69,.97,.014
+"Backgrounds masked minus original boxes, overall Δ/SD (146 categories); equivalence test",LVIS,".01 [-.10, .12]",,.87,.97,.00028
+"BabyView minus each dataset by image sharpness, overall Δ/SD (132 categories)","THINGS, all crops",".06 [-.12, .23]",,.55,.56,
+"BabyView minus each dataset by image sharpness, overall Δ/SD (132 categories)","VEDB, all crops",".03 [-.10, .15]",,.62,.62,
+"BabyView minus each dataset by image sharpness, overall Δ/SD (132 categories)","THINGS, sharper half",".10 [-.08, .27]",,.28,.56,
+"BabyView minus each dataset by image sharpness, overall Δ/SD (132 categories)","VEDB, sharper half",".13 [-.01, .27]",,.073,.11,
+"BabyView minus each dataset by image sharpness, overall Δ/SD (132 categories)","THINGS, sharpest third",".06 [-.12, .23]",,.56,.56,
+"BabyView minus each dataset by image sharpness, overall Δ/SD (132 categories)","VEDB, sharpest third",".16 [.01, .30]",,.036,.11,
+"BabyView minus each dataset, overall Δ/SD, CDI domains",VEDB,".05 [-.03, .13]",,.20,.20,
+"BabyView minus each dataset, overall Δ/SD, CDI domains",LVIS,".14 [.04, .23]",,.0048,.0064,
+"BabyView minus each dataset, overall Δ/SD, CDI domains",THINGS,".19 [.09, .29]",,.0002,.0004,
+"BabyView minus each dataset, overall Δ/SD, CDI domains",ImageNet,".25 [.14, .36]",,.0002,.0004,
