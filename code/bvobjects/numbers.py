@@ -5,6 +5,7 @@ Spec: code/number_check/*.csv (one file per part of the manuscript), one row per
   file       results.tex | methods.tex | supplemental.tex
   anchor     a short verbatim snippet of the .tex next to the number (locates it; checked to occur in the file)
   text       the number exactly as printed, without LaTeX: ".77", "1,430", "76", "-28", "<.001", "2.1";
+             "3.2e-11" (printed as 3.2 x 10^-11);
              "n.s." (the value must be a p or q value >= .05)
   description what the number is
   source     the table: results/tables/... (recomputed by notebooks 01-05) or data/... (data/precomputed/: tables from
@@ -87,6 +88,9 @@ def parse_text(t: str):
 def matches(value, text) -> bool:
     if str(text).strip().lower() in ("n.s.", "ns"):          # printed as not significant: value is a p (or q) value
         return value >= .05
+    if re.fullmatch(r"-?\d(\.\d+)?e-?\d+", str(text).strip()):     # "3.2e-11": equal at the printed number of digits
+        d = len(str(text).strip().split("e")[0].partition(".")[2])
+        return f"{value:.{d}e}" == f"{float(text):.{d}e}"
     x, dec, op = parse_text(text)
     if op in ("~", "≈", "approx"):            # rounded at the last non-zero digit: ~1,430 matches 1,425 to 1,435
         digits = str(int(x)) if x >= 1 else ""
@@ -124,7 +128,7 @@ def evaluate(spec: pd.DataFrame) -> pd.DataFrame:
         f = r['file']
         if f not in tex:
             p = TEX / f
-            tex[f] = re.sub(r"\s+", " ", p.read_text()) if p.exists() else None
+            tex[f] = re.sub(r"\s+", " ", re.sub(r"(?<!\\)%.*", "", p.read_text())) if p.exists() else None   # without comments
         anchor_ok = tex[f] is not None and re.sub(r"\s+", " ", str(r['anchor'])) in tex[f]
         try:
             ok = bool(not err and matches(val, r['text']))

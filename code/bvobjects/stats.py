@@ -101,6 +101,32 @@ def bh(p):
     q = np.minimum.accumulate(q[::-1])[::-1]; res = np.empty_like(q); res[o] = np.minimum(q, 1); return res
 
 
+# ---- equivalence, noninferiority and Bayes factors (Methods, "Statistical inference") --------------------------------
+def se_from_ci(lo, hi):
+    """Standard error implied by a 95% interval (normal approximation)."""
+    return (hi - lo) / 3.92
+
+
+def p_equivalence(est, se, margin, df=np.inf):
+    """Two one-sided tests of |effect| < margin: the larger of the two p values."""
+    t = st.t(df)
+    return max(t.sf((est + margin) / se), t.cdf((est - margin) / se))
+
+
+def p_noninferior(est, se, margin):
+    """One-sided p of the hypothesis that the effect is at or below -margin."""
+    return st.norm.sf((est + margin) / se)
+
+
+def bf01_correlation(r, n, kappa=1.0):
+    """Bayes factor for no correlation against a stretched beta(1/kappa, 1/kappa) prior on it (kappa = 1: uniform)."""
+    from scipy.integrate import quad
+    from scipy.special import hyp2f1
+    prior = st.beta(1 / kappa, 1 / kappa, loc=-1, scale=2)
+    like = lambda q: (1 - q * q) ** ((n - 1) / 2) * (1 - q * r) ** (1.5 - n) * hyp2f1(.5, .5, n - .5, (1 + q * r) / 2)  # noqa: E731
+    return like(0.0) / quad(lambda q: like(q) * prior.pdf(q), -1, 1, points=[r], limit=200)[0]
+
+
 # ---- age models -----------------------------------------------------------------------------------------------------
 def add_age(df):
     """aw = age minus the child's mean age, ab = the child's mean age minus the grand mean (both in years)."""

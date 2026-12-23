@@ -247,9 +247,10 @@ def _colorbar(fig, cax, fs=6.3):
     return cb
 
 
-def structure(R, order, have, A, num, dif, name="Fig5"):
+def structure(R, order, have, A, num, dif, byd, name="Fig5"):
     """A: seven RDMs on the 150 categories in one order (gray: categories with < 30 depicted exemplars); B: RDM agreement
-    (Spearman rho); C: overall domain clustering (Delta/SD, +-1 SE; * BabyView all formats differs, dagger real only)."""
+    (Spearman rho); C: overall domain clustering (Delta/SD: bar, +-1 SE; * BabyView all formats differs, dagger real only)
+    and each domain's (Delta_d/SD: dots; byd = versions x domains, in KS order)."""
     S.print_size()
     n = len(order); doms = [domain(c) for c in order]
     starts = [0] + [i for i in range(1, n) if doms[i] != doms[i - 1]]; ends = starts[1:] + [n]; uds = [doms[a] for a in starts]
@@ -323,23 +324,26 @@ def structure(R, order, have, A, num, dif, name="Fig5"):
     fig.text(fx(xC - 0.55), fy(yb), "C", fontsize=12, fontweight="bold", va="top")
     ax = fig.add_axes([fx(xC), fy(hy + 6 * cell), fx(xR - xC), 6 * cell / H])
     e = num
-    ax.bar(range(7), e.delta_sd, yerr=e.se, color=[COL5[k] for k in KS], width=0.5, error_kw=dict(lw=0.7, capsize=0, ecolor=INK))
+    ax.bar(range(7), e.delta_sd, color=[COL5[k] for k in KS], width=0.72, alpha=0.55, zorder=1)
+    ds_ = list(byd.columns); off = np.linspace(-0.27, 0.27, len(ds_))          # one dot per domain, same place in every bar
+    for x_, d in zip(off, ds_):
+        ax.scatter(np.arange(7) + x_, byd[d], s=8, color=DC.get(d, MUTED), edgecolor="white", linewidth=0.3, zorder=3)
+    ax.errorbar(range(7), e.delta_sd, yerr=e.se, fmt="_", color=INK, ms=9, mew=1.1, lw=1.1, capsize=0, zorder=2)
     for j, k in enumerate(KS):
         mk = ""
         if k in BOT:
             for v, m in (("bv_all", "*"), ("bv_real", "†")):
                 q = dif[(dif.version == v) & (dif.vs == k)].q
                 mk += m if len(q) and q.iloc[0] < .05 else ""
-        ax.text(j, e.delta_sd.iloc[j] + e.se.iloc[j] + 0.04, f"{e.delta_sd.iloc[j]:.2f}" + (f" {mk}" if mk else ""),
-                ha="center", va="bottom", fontsize=6.2, color=INK)
+        ax.text(j, 3.72, f"{e.delta_sd.iloc[j]:.2f}" + (f" {mk}" if mk else ""), ha="center", va="center", fontsize=6.2, color=INK)
     ax.set_xticks(range(7), [SH5[k].replace("BabyView ", "BabyView\n") for k in KS], fontsize=6.3)
     for t_, k_ in zip(ax.get_xticklabels(), KS):
         t_.set_color(COL5[k_]); t_.set_fontweight("bold")
-    ax.set_ylim(0, 1.85); ax.set_yticks([0, .5, 1, 1.5]); ax.tick_params(axis="y", labelsize=6.3, length=2, pad=1)
+    ax.set_ylim(0, 3.9); ax.set_yticks([0, 1, 2, 3]); ax.tick_params(axis="y", labelsize=6.3, length=2, pad=1)
     ax.tick_params(axis="x", length=0, pad=2)
     ax.set_ylabel("clustering (Δ/SD)", fontsize=7, labelpad=2)
-    fig.text(fx(xC), fy(hy - 0.06), "Grouping by domain, all domains (±1 SE)", fontsize=7.3, color=MUTED, va="bottom")
-    ax.text(0.99, 0.99, "* differs from BabyView all (q < .05)", transform=ax.transAxes, ha="right", va="top", fontsize=6, color=MUTED)
+    fig.text(fx(xC), fy(hy - 0.06), "Grouping by domain: all domains (bar, ±1 SE), each domain (dot)\n* differs from BabyView all (q < .05)", fontsize=6.6,
+             color=MUTED, va="bottom", linespacing=1.25)
     return save(fig, name)
 
 

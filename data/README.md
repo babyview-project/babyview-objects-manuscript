@@ -23,6 +23,7 @@ The large `.npz` files are stored with Git LFS on GitHub (`git lfs pull`).
 | `bv_frames_by_child.csv`, `vedb_frames_by_session.csv` | frames in which each category was detected, per child or VEDB session: `frames_all`, `frames_real` (real objects only) |
 | `bv_frames_total.csv`, `vedb_frames_total.csv` | frames sampled per child or session (one frame every 5 s) |
 | `bv_frames_by_child_month.csv` | frames sampled per child and month of age, and their mean age in months (the age analysis) |
+| `depicted_share_by_unit.csv` | per child (`bv`) or VEDB session (`vedb`): detections of the 150 main-set categories (`boxes`) and the share that are toys, pictures, on screens, and all three (`depicted`); `person` codes the 50 adults, who recorded several sessions each |
 | `format_by_category.csv` | share of each main-set category's detections that are real objects, toys, pictures and screens, per dataset (`n` detections) |
 
 ## `embeddings/`

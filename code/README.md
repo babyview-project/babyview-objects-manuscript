@@ -10,10 +10,10 @@ it reproduces and lists its steps; the analysis code is in the notebook itself, 
 | Notebook | Tables (`results/tables/`) | Figures |
 |---|---|---|
 | `01_validation` | `crowd_precision.csv` | A1, A2 |
-| `02_frequency` | `prevalence.csv`, `long_tail_powerlaw.csv` (150 categories), `long_tail_795_categories.csv` | 2, A3, A4 |
-| `03_exemplars` | `similarity_categorywise.csv`, `similarity_by_domain.csv`, `similarity_summary.csv`, `similarity_everyday_vs_curated.csv`, `depiction_similarity_vs_rdm.csv` | A8 |
-| `04_structure` | `clustering_strength.csv`, `clustering_differences.csv`, `rdm_agreement_bv.csv`, `rdm_agreement_differences.csv`, `clustering_by_format.csv`, `fig5_clustering.csv`, `fig5_agreement.csv`, `clustering_depicted_vs_datasets.csv`, `clustering_795_categories.csv`, `clustering_by_format_564_categories.csv` | 4, 5, A13a, A13b, A14 |
-| `05_children_and_age` | `children_rdm_stats.csv`, `children_rdm_pairs.csv`, `age_windows.csv`, `age_slopes.csv` (and `_min75_categories` versions) | A15 |
+| `02_frequency` | `prevalence.csv`, `long_tail_powerlaw.csv` (150 categories), `long_tail_795_categories.csv`, `depiction_tests.csv`, `age_frequency_tests.csv` | 2, A3, A4 |
+| `03_exemplars` | `similarity_categorywise.csv`, `similarity_by_domain.csv`, `similarity_summary.csv`, `similarity_everyday_vs_curated.csv`, `depiction_similarity_vs_rdm.csv`, `everyday_vs_curated_ttest.csv`, `format_tests.csv` | A8 |
+| `04_structure` | `clustering_strength.csv`, `clustering_differences.csv`, `clustering_noninferiority.csv`, `masking_equivalence.csv`, `rdm_agreement_bv.csv`, `rdm_agreement_differences.csv`, `clustering_by_format.csv`, `fig5_clustering.csv`, `fig5_clustering_by_domain.csv`, `fig5_agreement.csv`, `clustering_depicted_vs_datasets.csv`, `clustering_795_categories.csv`, `clustering_by_format_564_categories.csv` | 4, 5, A13a, A13b, A14 |
+| `05_children_and_age` | `children_rdm_stats.csv`, `children_rdm_pairs.csv`, `age_windows.csv`, `age_slopes.csv` (and `_min75_categories` versions), `children_vs_things_ttest.csv`, `age_tests.csv` | A15 |
 | `06_number_check` | `results/number_check.csv` | |
 
 Every random draw has a fixed seed (stated in the notebook), so a rerun gives the same tables.
@@ -23,7 +23,7 @@ Every random draw has a fixed seed (stated in the notebook), so a rerun gives th
 | Module | What it holds |
 |---|---|
 | `data.py` | paths (`data/`, `results/`; override with `BVO_DATA`, `BVO_RESULTS`), the category sets and domains, loaders for every input |
-| `stats.py` | the measures and tests of the Methods: power-law fit, RDMs, Δ/SD overall and per domain, within-domain category bootstrap, permutation and bootstrap p values, Benjamini–Hochberg, the age mixed models |
+| `stats.py` | the measures and tests of the Methods: power-law fit, RDMs, Δ/SD overall and per domain, within-domain category bootstrap, permutation and bootstrap p values, Benjamini–Hochberg, equivalence and noninferiority tests, Bayes factors for correlations, the age mixed models |
 | `figures.py` | one function per data figure; layout only (the notebooks compute what is drawn) |
 | `style.py` | fonts and the dataset, domain and format colors |
 | `numbers.py` | the number check (rules in its docstring) |
@@ -31,7 +31,7 @@ Every random draw has a fixed seed (stated in the notebook), so a rerun gives th
 
 ## `number_check/`
 
-One row per number in the manuscript (`methods.csv`, `part1.csv`, `part2.csv`, `part3.csv`, one per part): the number as
+One row per number in the manuscript (`methods.csv`, `part1.csv`, `part2.csv`, `part3.csv`, one per part; `checklist.csv`: the full test statistics): the number as
 printed, a short snippet of the text next to it (`anchor`), what it is, and where it comes from: a table (`source`),
 a pandas query selecting the row(s), the column, and an aggregation or transform where needed. Tables under
 `results/tables/` are recomputed by the notebooks; tables under `data/precomputed/` come from `pipeline/`. To also
