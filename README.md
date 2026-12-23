@@ -7,6 +7,7 @@ number in the text against the table it comes from. The version for the original
 
 | | |
 |---|---|
+| Code Ocean capsule | https://doi.org/10.24433/CO.8223320.v1 |
 | GitHub | https://github.com/babyview-project/babyview-objects-manuscript |
 | Browse the categories and example crops | https://ucsdlearninglabs.org/babyview-objects/ |
 | Step by step, and which file makes which figure and table | [`REPRODUCING.md`](REPRODUCING.md) |
