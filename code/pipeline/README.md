@@ -13,8 +13,6 @@ them (`category_structure.py`, `figure_structure.py`, `check_numbers.py`).
 
 In the order they were run. Shell scripts are the launchers used on the lab's GPU servers.
 
-In the order they were run. Shell scripts are the launchers used on the lab's GPU servers.
-
 **1. Frames and detections** (`annotation/detection/`)
 - BabyView: every 5th frame of the 1 fps frames (one frame every 5 s) of the 2025.2 release; VEDB: the same, from the
   709 adult sessions (`vedb_frame_list.py`; `analysis/vedb/`: `extract_frames.sh`, `vedb_config.py`, `adult_sessions.py`).
@@ -61,7 +59,7 @@ In the order they were run. Shell scripts are the launchers used on the lab's GP
 
 **6. Figures that show images from children's homes**: `figure1.py`, `figure1_pipeline.py`,
 `figure1/figure1_datasets.py` (Fig. 1); `figure3_exemplars.py` (Fig. 3); `montage_candidates.py`, `montages.py`,
-`montage_tiles.py` (Supplemental Figs. A5–A7, A9–A12); `figure_background_examples.py` (Supplemental Fig. A16).
+`montage_tiles.py` (Supplemental Figs. A5, A6, A8–A11); `figure_background_examples.py` (Supplemental Fig. A15).
 
 The analyses of the original pipeline reported in SI 2 (CLIP filter, YOLOE) are in the submission version of this
-capsule (git tag `submission-2025`, Code Ocean 10.24433/CO.0860553.v1).
+repository (git tag `submission-2025`).

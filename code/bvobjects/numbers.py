@@ -22,7 +22,7 @@ Checks: the value, rounded to the decimals printed in `text`, must equal the pri
 is below .001; "~1,430" passes when the value rounds to 1,430 at its last non-zero digit; a leading minus sign is part
 of the number). Usage:
 
-  from bvobjects import numbers; numbers.check()        # notebook 06
+  from bvobjects import numbers; numbers.check()        # notebook 07
 """
 from pathlib import Path
 import re

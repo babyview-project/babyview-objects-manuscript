@@ -1,6 +1,6 @@
 """Where the data and results are, and loaders for every input the notebooks read (see data/README.md).
 
-Paths: data/ and results/ next to code/ (Code Ocean: /data and /results). Override with BVO_DATA / BVO_RESULTS.
+Paths: data/ and results/ next to code/. Override with BVO_DATA / BVO_RESULTS.
 """
 import os
 from pathlib import Path

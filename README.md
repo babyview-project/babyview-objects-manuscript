@@ -1,21 +1,34 @@
 # BabyView Objects: code and reproducibility capsule
 
-Code, de-identified data and a fixed compute environment for *Characterizing the visual representation of objects from
-the child's view* (Yang, Sepuri, Tan, Aw, Frank & Long). The repository follows the Code Ocean capsule layout. The
-version for the original submission is the git tag `submission-2025`.
+Code, de-identified data and a fixed compute environment for *Characterizing the visual representation of object
+categories from the child's view* (Yang, Sepuri, Tan, Aw, Frank & Long). One command reruns the statistics and the data figures and checks every
+number in the text against the table it comes from. The version for the original submission is the git tag
+`submission-2025`; [`CHANGELOG.md`](CHANGELOG.md) lists what changed since.
 
 | | |
 |---|---|
 | GitHub | https://github.com/babyview-project/babyview-objects-manuscript |
-| Code Ocean | https://doi.org/10.24433/CO.0860553.v2 (submission version: v1) |
 | Browse the categories and example crops | https://ucsdlearninglabs.org/babyview-objects/ |
-| Step by step | [`REPRODUCING.md`](REPRODUCING.md) |
+| Step by step, and which file makes which figure and table | [`REPRODUCING.md`](REPRODUCING.md) |
+| Notebooks, library and result columns | [`code/README.md`](code/README.md) |
+| Data files and their columns | [`data/README.md`](data/README.md) |
+| How the number check works | [`code/number_check/README.md`](code/number_check/README.md) |
+
+## Start here
+
+| To... | Go to |
+|---|---|
+| rerun everything | sections 1 to 3 below |
+| see how a result was computed | the notebook for that part of the paper (section 3) |
+| find the file behind a figure or table | "Which file makes which figure and table" in [`REPRODUCING.md`](REPRODUCING.md) |
+| trace a number from the text | "Trace one number from the text" in [`REPRODUCING.md`](REPRODUCING.md) |
+| use the category data yourself | [`data/README.md`](data/README.md) |
 
 ## Layout
 
 | | |
 |---|---|
-| `code/run` | the Reproducible Run: checks `data/`, runs the six notebooks, writes `results/` |
+| `code/run` | the Reproducible Run: checks `data/`, runs the seven notebooks, writes `results/` |
 | `code/notebooks/` | one notebook per part of the Results; each lists its workflow and computes its tables and figures |
 | `code/bvobjects/` | the small library the notebooks import: data loaders (`data.py`), measures and tests (`stats.py`), figures (`figures.py`), style, the number check |
 | `code/number_check/` | every number the manuscript reports, with the table, row and column it comes from |
@@ -38,16 +51,14 @@ the BabyView data-use agreement. Children appear as `participant_01` to `partici
 
 ## 1. System requirements
 
-- Linux or macOS (Windows through WSL2, or Code Ocean). Python 3.12 (tested 3.12.8) with the packages in
+- Linux or macOS (Windows through WSL2). Python 3.12 (tested 3.12.8) with the packages in
   [`environment/requirements.txt`](environment/requirements.txt). No GPU.
 - 4 GB of RAM; 250 MB of disk for `data/`.
 - Git LFS (https://git-lfs.com) to fetch the four embedding files (`data/embeddings/*.npz`).
 
 ## 2. Installation
 
-Code Ocean: open the capsule and press **Reproducible Run**.
-
-Locally (about 2 minutes):
+About 2 minutes:
 
 ```bash
 git lfs install
@@ -61,17 +72,18 @@ pip install -r environment/requirements.txt
 
 ```bash
 ./code/run                    # everything, about 8 minutes on 4 cores
-./code/run 06_number_check    # only the number check, under a minute (after one full run)
+./code/run 07_number_check    # only the number check, under a minute (after one full run)
 ```
 
-| Notebook | Paper | Figures |
+| Notebook | Paper | Figures and tables |
 |---|---|---|
 | `01_validation` | Methods: detection validation, the category sets; SI 1.1 | Supplemental Figs. A1, A2 |
 | `02_frequency` | Results: how often children see each category; SI 1.2 | Fig. 2; Supplemental Figs. A3, A4 |
-| `03_exemplars` | Results: children's exemplars against each dataset's; SI 1.4 | Supplemental Fig. A8 |
-| `04_structure` | Results: category geometry and domain clustering; SI 1.5 | Figs. 4, 5; Supplemental Figs. A13, A14 |
-| `05_children_and_age` | Results: individual children; SI 1.5: children and age | Supplemental Fig. A15 |
-| `06_number_check` | every number in the text | |
+| `03_exemplars` | Results: children's exemplars against each dataset's; SI 1.4 | Supplemental Fig. A7 |
+| `04_structure` | Results: category geometry and domain clustering; SI 1.5 | Figs. 4, 5; Supplemental Figs. A12, A13 |
+| `05_children_and_age` | Results: individual children; SI 1.5: children and age | Supplemental Fig. A14 |
+| `06_exact_statistics` | SI 1.8: exact values of the tests the text gives as ranges | Supplemental Tables A1 to A4 |
+| `07_number_check` | every number in the text | |
 
 Expected output, in `results/`: `notebooks/` (the executed notebooks), `figures/` (the figures above, as PDF and PNG,
 named as in the paper), `tables/` (every recomputed table, one folder per notebook), `number_check.csv`. The run ends
@@ -79,7 +91,7 @@ with "Number check: 594 numbers in the manuscript; 594 match their source table"
 
 ## 4. What is not rerun here
 
-Figures that show images from children's homes (Figs. 1 and 3, Supplemental Figs. A5–A7, A9–A12, A16) and analyses
+Figures that show images from children's homes (Figs. 1 and 3, Supplemental Figs. A5, A6, A8–A11, A15) and analyses
 that need per-box or per-frame data (format shares, background removal, blur, repeated views, the gold-set and crowd
 scoring) need the restricted videos. Their code is in `code/pipeline/`; their results are the tables in
 `data/precomputed/`, which the number check covers.

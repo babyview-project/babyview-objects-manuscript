@@ -181,13 +181,13 @@ def crowd_precision(t, name="FigA2"):
     return save(fig, name)
 
 
-# ---- Supplemental Fig. A8: similarity to BabyView, per category -------------------------------------------------
+# ---- Supplemental Fig. A7: similarity to BabyView, per category -------------------------------------------------
 def _ink(c, k=0.30):
     from matplotlib.colors import to_rgb
     return tuple((1 - k) * v for v in to_rgb(c))
 
 
-def similarity_by_category(cw, name="FigA8"):
+def similarity_by_category(cw, name="FigA7"):
     """x = category (sorted within domain by its mean similarity over the four datasets), y = cosine between BabyView's
     and the other dataset's category means; facets = domains, width proportional to the number of categories."""
     from matplotlib.lines import Line2D
@@ -230,7 +230,7 @@ def similarity_by_category(cw, name="FigA8"):
     return save(fig, name)
 
 
-# ---- Fig. 5 and Supplemental Fig. A13a: RDMs, agreement, domain clustering -------------------------------------
+# ---- Fig. 5 and Supplemental Fig. A12a: RDMs, agreement, domain clustering -------------------------------------
 TOP = ["bv", "bv_real", "bv_depicted"]; BOT = ["vedb", "lvis", "things", "imagenet"]; KS = TOP + BOT
 COL5 = {**C, "bv_real": "#8DB3E2", "bv_depicted": "#7B4FA0"}
 NM5 = {**S.DS_NAME, "bv": "BabyView, all formats", "bv_real": "BabyView, real only", "bv_depicted": "BabyView, depicted only"}
@@ -347,8 +347,14 @@ def structure(R, order, have, A, num, dif, byd, name="Fig5"):
     return save(fig, name)
 
 
-def clustering_by_domain(strength, dif, rows, name="FigA13a"):
-    """Each domain's clustering (Delta_g/SD, +-1 SE) in each dataset; * differs from BabyView all formats, dagger from
+def _category_dots(ax, x, v, color, half, s=3.2):
+    """One dot per category (values v) over the bar at x, spread sideways in a fixed order."""
+    n = len(v); off = (np.argsort(np.random.default_rng(0).permutation(n)) + .5) / n * 2 - 1
+    ax.scatter(x + off * half, v, s=s, color=color, edgecolor="white", linewidth=0.2, zorder=3, clip_on=False)
+
+
+def clustering_by_domain(strength, dif, rows, cat, name="FigA12a"):
+    """Each domain's clustering (Delta_g/SD, +-1 SE; dots: its categories, cat[dataset][domain]) in each dataset; * differs from BabyView all formats, dagger from
     BabyView real only (BH q < .05)."""
     S.print_size()
     sets = ["bv_all", "bv_real", "vedb", "lvis", "things", "imagenet"]
@@ -359,23 +365,27 @@ def clustering_by_domain(strength, dif, rows, name="FigA13a"):
     fig.legend([plt.Rectangle((0, 0), 1, 1, color=col[k]) for k in sets], [nm[k] for k in sets], loc="upper left",
                bbox_to_anchor=(fx(0.95), fy(0.04)), ncol=6, frameon=False, fontsize=6.8, handlelength=1.0,
                handletextpad=0.4, columnspacing=1.1, borderaxespad=0)
-    fig.text(fx(W - 0.05), fy(0.36), "* differs from BabyView, all formats; † from BabyView, real only (BH q < .05)",
+    fig.text(fx(W - 0.05), fy(0.36), "dots: categories   * differs from BabyView, all formats; † from BabyView, real only (BH q < .05)",
              ha="right", va="bottom", fontsize=6.3, color=MUTED)
-    x0 = 0.95; gb = 0.17; pw = (W - 0.05 - x0 - 4 * gb) / 5; ph = PH - 0.40   # plot edges at 0.95 and 6.95 in (as A13b)
+    x0 = 0.95; gb = 0.17; pw = (W - 0.05 - x0 - 4 * gb) / 5; ph = PH - 0.40   # plot edges at 0.95 and 6.95 in (as A12b)
     for i, r in enumerate(rows):
         rr, cc = divmod(i, 5)
         top_ = LEG + rr * PH + 0.20
         ax = fig.add_axes([fx(x0 + cc * (pw + gb)), fy(top_ + ph), fx(pw), ph / H])
         e = strength[strength.group == r].set_index("dataset").loc[sets]
-        ax.bar(range(6), e.delta_sd, yerr=e.se, color=[col[k] for k in sets], width=0.78, error_kw=dict(lw=0.7, capsize=0, ecolor=INK))
+        ax.bar(range(6), e.delta_sd, color=[col[k] for k in sets], width=0.82, alpha=0.4, zorder=1)
+        for j, k in enumerate(sets):
+            _category_dots(ax, j, cat[k][r], col[k], 0.33)
+        ax.errorbar(range(6), e.delta_sd, yerr=e.se, fmt="_", color=INK, ms=6, mew=0.9, lw=0.9, capsize=0, zorder=4)
+        ax.axhline(0, color=INK, lw=0.5, zorder=2)
         for j, k in enumerate(sets[2:], start=2):
             mk = ""
             for v, m in (("bv_all", "*"), ("bv_real", "†")):
                 q = dif[(dif.version == v) & (dif.vs == k) & (dif.group == r)].q
                 mk += m if len(q) and q.iloc[0] < .05 else ""
             if mk:
-                ax.text(j, e.delta_sd[k] + e.se[k] + 0.05, mk, ha="center", va="bottom", fontsize=7, color=INK)
-        ax.set_ylim(0, 3.9); ax.set_yticks([0, 1, 2, 3]); ax.set_xlim(-0.6, 5.6); ax.set_xticks([])
+                ax.text(j, max(cat[k][r].max(), e.delta_sd[k] + e.se[k]) + 0.1, mk, ha="center", va="bottom", fontsize=7, color=INK)
+        ax.set_ylim(-1, 4); ax.set_yticks([-1, 0, 1, 2, 3, 4]); ax.set_xlim(-0.6, 5.6); ax.set_xticks([])
         ax.tick_params(axis="y", labelsize=6.5, length=2, pad=1)
         if cc:
             ax.set_yticklabels([])
@@ -385,12 +395,12 @@ def clustering_by_domain(strength, dif, rows, name="FigA13a"):
     return save(fig, name)
 
 
-# ---- Supplemental Fig. A13b: real objects only, per domain ----------------------------------------------------------
-A13_EDGES = (0.95 / 7.0, 6.95 / 7.0)          # A13a and A13b share these plot edges (fractions of 7.0 in)
+# ---- Supplemental Fig. A12b: real objects only, per domain ----------------------------------------------------------
+A12_EDGES = (0.95 / 7.0, 6.95 / 7.0)          # A12a and A12b share these plot edges (fractions of 7.0 in)
 
 
-def real_only_by_domain(dr, sg, n_real, name="FigA13b"):
-    """Per-domain clustering on the real-object categories (+-1 bootstrap SE). Stars: BabyView real vs each dataset
+def real_only_by_domain(dr, sg, n_real, cat, name="FigA12b"):
+    """Per-domain clustering on the real-object categories (+-1 bootstrap SE; dots: categories, cat[dataset][domain]). Stars: BabyView real vs each dataset
     (on the hatched bars: all formats vs real), BH across domains x comparisons."""
     import matplotlib.collections as mcoll
     import matplotlib.lines as mlines
@@ -404,23 +414,26 @@ def real_only_by_domain(dr, sg, n_real, name="FigA13b"):
     fig, ax = plt.subplots(figsize=(S.SLIDE_W, S.SLIDE_H))
     for k in ks:
         s = dr[dr.dataset == k].set_index("domain").reindex(doms); x = np.arange(len(doms)) + off[k]
-        kw = dict(color="white", edgecolor=C["bv"], lw=1.5, hatch="//") if k == "bv" else dict(color=C[k])
+        kw = dict(facecolor="white", edgecolor=C["bv"], lw=1.5, hatch="//", alpha=0.45) if k == "bv" else dict(color=C[k], alpha=0.4)
         ax.bar(x, s.delta_sd, w * 0.92, label=lab[k], **kw)
-        ax.errorbar(x, s.delta_sd, yerr=s.se_sd, fmt="none", color=S.INK, capsize=1.5, lw=0.9)
+        for xi, d in zip(x, doms):
+            _category_dots(ax, xi, cat[k][d], C[k], w * 0.36, s=2.6)
+        ax.errorbar(x, s.delta_sd, yerr=s.se_sd, fmt="none", color=S.INK, capsize=0, lw=0.9, zorder=4)
         pair = {"things": "bv_real - things", "imagenet": "bv_real - imagenet", "lvis": "bv_real - lvis",
                 "vedb_real": "bv_real - vedb_real", "bv": "bv - bv_real"}.get(k)
         if pair:
             st = sg[sg.pair == pair].set_index("domain").reindex(doms).stars.fillna("")
-            for xi, hi, t in zip(x, s.delta_sd + s.se_sd, st):
+            for xi, hi, t in zip(x, np.maximum(s.delta_sd + s.se_sd, [cat[k][d].max() for d in doms]), st):
                 if t and t != "n.s.":
                     ax.text(xi, hi + .04, t, ha="center", va="bottom", fontsize=7.5, fontweight="bold")
     ax.set_xticks(range(len(doms)), [DL[d] for d in doms], rotation=30, ha="right", rotation_mode="anchor")
     for tk, d in zip(ax.get_xticklabels(), doms):
         tk.set_color(DC[d]); tk.set_fontweight("bold")
-    ax.set_ylabel("domain clustering (Δ / SD)"); ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=10); ax.set_ylim(0, 5.2)
+    ax.set_ylabel("domain clustering (Δ / SD)"); ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=10); ax.set_ylim(-1, 4.6)
+    ax.set_yticks([-1, 0, 1, 2, 3, 4]); ax.axhline(0, color=S.INK, lw=0.5, zorder=2)
     fig.tight_layout()
     S.bolden(fig)
-    # print size: 7.0 x 2.3 in, the A13 edges, legend in one row above the plot
+    # print size: 7.0 x 2.3 in, the A12 edges, legend in one row above the plot
     old = ax.get_legend(); h, labels = ax.get_legend_handles_labels(); old.remove()
     fig.set_size_inches(7.0, 2.30)
     for t in ax.get_xticklabels():
@@ -444,14 +457,14 @@ def real_only_by_domain(dr, sg, n_real, name="FigA13b"):
             a.set_linewidth(0.7)
         elif isinstance(a, mpatches.Rectangle) and a.get_hatch():
             a.set_linewidth(0.8)
-    W, H = fig.get_size_inches(); l, r = A13_EDGES
+    W, H = fig.get_size_inches(); l, r = A12_EDGES
     ax.set_position([l, 0.62 / H, r - l, (H - 0.30 - 0.62) / H])
     fig.legend(h, labels, loc="upper left", bbox_to_anchor=(l, 1 - 0.04 / H), ncol=6, frameon=False,
                prop=dict(size=6.8, weight="normal"), borderaxespad=0, columnspacing=1.0, handletextpad=0.3, handlelength=1.4)
     return save(fig, name, dpi=200)
 
 
-# ---- Fig. 4 and Supplemental Fig. A14: BabyView RDMs over the open-vocabulary categories ------------------------
+# ---- Fig. 4 and Supplemental Fig. A13: BabyView RDMs over the open-vocabulary categories ------------------------
 OTHER_COL, OTHER_TXT = "#D9C9A3", "#9C8B66"
 OTHER_SUB = {"toys": "toys", "household": "household items", "furniture_rooms": "parts of buildings",
              "outside": "outdoors and plants", "body_parts": "body parts"}
@@ -546,8 +559,8 @@ def rdm_all_categories(D, oc, dsp, nb, name="Fig4"):
     return save(fig, name, dpi=400)
 
 
-def rdm_by_format(A, Dd, oc, dsp, nd_order, have, name="FigA14"):
-    """Supplemental Fig. A14: BabyView RDMs, all formats and depicted only, on the categories with >= 30 depicted
+def rdm_by_format(A, Dd, oc, dsp, nd_order, have, name="FigA13"):
+    """Supplemental Fig. A13: BabyView RDMs, all formats and depicted only, on the categories with >= 30 depicted
     exemplars, in one order; example categories named at the right."""
     S.print_size()
     n = len(oc)
@@ -613,8 +626,8 @@ def rdm_by_format(A, Dd, oc, dsp, nd_order, have, name="FigA14"):
     return save(fig, name)
 
 
-# ---- Supplemental Fig. A15: individual children -------------------------------------------------------------------
-def children_rdms(full, kids, frames, cats, name="FigA15"):
+# ---- Supplemental Fig. A14: individual children -------------------------------------------------------------------
+def children_rdms(full, kids, frames, cats, name="FigA14"):
     """One RDM per child, on the main set in BabyView's pooled order; gray = fewer than 5 of that child's detections."""
     from .style import SLIDE_W
     ncol = 6; nrow = int(np.ceil(len(kids) / ncol))

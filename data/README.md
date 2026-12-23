@@ -12,7 +12,7 @@ The large `.npz` files are stored with Git LFS on GitHub (`git lfs pull`).
 | File | What it is |
 |---|---|
 | `main_set_150.txt` | the 150 categories of every main result: present in all five datasets (181), crowd precision > .50 (152), minus the two CDI "outside" categories |
-| `main_set_real_136.txt` | main-set categories that every dataset has as real objects (SI 1.4) |
+| `main_set_real_136.txt` | main-set categories that every dataset has as real objects (SI 1.5) |
 | `open_vocabulary_categories.csv` | the 828 Tier 1 categories Qwen named: `boxes`, `frames`, `children` (BabyView counts), `real_share`, `domain` (THINGS-27; categories of small groups are `other:<category>`), `qwen_domain` (Qwen's category hierarchy), `things_concept`, `domain_cdi`, `excluded` (`body part` or `person`; the other 795 are the open-vocabulary set) |
 | `category_domains_things27.csv` | THINGS-27 domain of each category after the coders' review; `domain_analysis` is the grouping the clustering statistics use |
 
@@ -48,4 +48,17 @@ DINOv3 (ViT-B/16) embeddings, each detection's embedding scaled to unit length b
 
 Result tables from analyses that need per-box or per-frame data (format shares, background removal, blur, controls, the
 gold-set and crowd scoring, counts quoted in Methods). The Reproducible Run reads them for the number check and for
-Supplemental Figure A13b; `PROVENANCE.csv` names the script in `code/pipeline/` that wrote each.
+Supplemental Figure A12b; `PROVENANCE.csv` names the script in `code/pipeline/` that wrote each and
+says what it holds.
+
+| Folder | What it holds |
+|---|---|
+| `structure/` | domain clustering and RDM agreement that need per-box data: real objects only, background removed, the CDI domains, permutation nulls |
+| `similarity/` | exemplar similarity controls: background, blur, equal numbers of exemplars |
+| `formats/` | how often each category was seen as a toy, picture or on a screen |
+| `frequency/` | category frequencies with age: `age_frequency_slopes.csv` (overall measures) and `age_frequency_domains.csv` (each domain's share of detections); agreement in prevalence |
+| `validation/` | gold-set and crowd scoring, the coders' domain decisions |
+| `numbers/` | values quoted in the text that have no table of their own, including the stricter .70 rule and the 18 children's permutation tests |
+| `data/` | dataset sizes, ages and other counts quoted in Methods |
+
+Column names shared by these tables are explained in [`code/README.md`](../code/README.md).

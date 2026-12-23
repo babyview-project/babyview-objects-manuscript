@@ -82,7 +82,7 @@ def print_size():
                          "axes.titleweight": "bold", "axes.labelweight": "normal"})
 
 
-# Three SI figures (A1, A13b, A15) were first drawn at slide size (9.4 x 5.6 in), enlarged and bolded at save time,
+# Three SI figures (A1, A12b, A14) were first drawn at slide size (9.4 x 5.6 in), enlarged and bolded at save time,
 # and scaled down in LaTeX; they are drawn the same way here.
 SLIDE_W, SLIDE_H, TEXT_SCALE = 9.4, 5.6, 1.3
 

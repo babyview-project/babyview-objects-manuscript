@@ -79,6 +79,16 @@ def group_dsd(D, g, groups, ix=None):
     return np.array(res)
 
 
+def category_dsd(D, g, groups):
+    """Each category's share of its group's Delta_g/SD: its mean distance to the other groups' categories minus its mean
+    distance to its own group's, divided by the RDM's SD. The mean over a group's categories is group_dsd."""
+    g = np.asarray(g); sd = D[~np.eye(len(g), dtype=bool)].std(); res = {}
+    for k in groups:
+        a, b = np.flatnonzero(g == k), np.flatnonzero(g != k)
+        res[k] = np.array([(D[i, b].mean() - D[i, a[a != i]].mean()) / sd for i in a])
+    return res
+
+
 def draws(g, n, rng):
     """n bootstrap draws of category indices, resampled within each group (groups in sorted order)."""
     g = np.asarray(g); by = [np.flatnonzero(g == s) for s in sorted(set(g))]

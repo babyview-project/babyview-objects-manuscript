@@ -17,6 +17,7 @@ precomputed/validation/detection_temperature.csv,pipeline/annotation/detection/s
 precomputed/validation/format_classifier_bv.csv,pipeline/analysis/objects/format_classifier.py,Qwen's format labels against people's
 precomputed/validation/domain_decisions.csv,pipeline/annotation/domain_review/make_domain_decisions.py,coders' THINGS-27 domain decisions
 precomputed/frequency/prevalence_spearman.csv,pipeline/analysis/objects/controls.py,rank correlation of prevalence between datasets
+precomputed/frequency/age_frequency_domains.csv,pipeline/analysis/objects/age_frequency.py,within-child age slopes of each domain's share of detections (SI 1.2; Supplemental Table A4)
 precomputed/frequency/age_frequency_slopes.csv,pipeline/analysis/objects/age_frequency.py,within-child age slopes of the frequency measures (SI 1.2)
 precomputed/formats/format_prevalence.csv,pipeline/analysis/objects/crossdataset_notebook.py,"share of real, toy, picture, screen per dataset"
 precomputed/formats/format_depicted_by_domain.csv,pipeline/analysis/objects/crossdataset_notebook.py,depicted share per domain
@@ -33,7 +34,7 @@ precomputed/structure/cluster_strength.csv,pipeline/analysis/objects/crossdatase
 precomputed/structure/cluster_strength_differences.csv,pipeline/analysis/objects/crossdataset_notebook.py,"the same, BabyView minus each dataset"
 precomputed/structure/cluster_strength_by_domain.csv,pipeline/analysis/objects/crossdataset_notebook.py,domain clustering per domain
 precomputed/structure/cluster_strength_by_domain_differences.csv,pipeline/analysis/objects/crossdataset_notebook.py,"the same, BabyView minus each dataset"
-precomputed/structure/cluster_strength_by_domain_real.csv,pipeline/analysis/objects/crossdataset_notebook.py,"per-domain clustering, real objects only (Supplemental Fig. A13b)"
+precomputed/structure/cluster_strength_by_domain_real.csv,pipeline/analysis/objects/crossdataset_notebook.py,"per-domain clustering, real objects only (Supplemental Fig. A12b)"
 precomputed/structure/cluster_strength_by_domain_real_differences.csv,pipeline/analysis/objects/crossdataset_notebook.py,"the same, differences"
 precomputed/structure/background_removed_clustering.csv,pipeline/analysis/objects/background_removed_structure.py,domain clustering after background removal
 precomputed/structure/background_removed_differences.csv,pipeline/analysis/objects/background_removed_structure.py,"the same, differences"

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Code Ocean Reproducible Run (entry point). Also runs locally from a checkout: ./code/run
+# The Reproducible Run (entry point): ./code/run from the top of the repository
 #
-#   ./code/run                    all six notebooks, in order (about 8 minutes)
-#   ./code/run 06_number_check    only the named notebooks (the number check alone: under a minute)
+#   ./code/run                    all seven notebooks, in order (about 8 minutes)
+#   ./code/run 07_number_check    only the named notebooks (the number check alone: under a minute)
 #
 # Reads data/ (read-only), writes results/:
 #   notebooks/          the executed notebooks, with every table and figure they show
-#   figures/            the data figures, under their names in the paper (Fig2.pdf, FigA8.pdf, ...)
+#   figures/            the data figures, under their names in the paper (Fig2.pdf, FigA7.pdf, ...)
 #   tables/             every recomputed result table, one folder per notebook
 #   number_check.csv    each number in the manuscript, its table and whether it matches
 set -euo pipefail
@@ -23,7 +23,7 @@ echo; echo "[1/3] Checking data/ against data/MANIFEST.json"
 (cd "$CODE" && python -m bvobjects.manifest)
 
 echo; echo "[2/3] Running the notebooks"
-NBS=("$@"); [ ${#NBS[@]} -gt 0 ] || NBS=(01_validation 02_frequency 03_exemplars 04_structure 05_children_and_age 06_number_check)
+NBS=("$@"); [ ${#NBS[@]} -gt 0 ] || NBS=(01_validation 02_frequency 03_exemplars 04_structure 05_children_and_age 06_exact_statistics 07_number_check)
 for nb in "${NBS[@]}"; do
   nb="${nb%.ipynb}"
   printf '  %-22s' "$nb"; t0=$SECONDS

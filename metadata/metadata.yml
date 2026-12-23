@@ -1,11 +1,12 @@
 metadata_version: 1
-name: Characterizing the visual representation of objects from the child's view
+name: Characterizing the visual representation of object categories from the child's view
 description: |-
   Code, de-identified data and a fixed environment for the revised BabyView Objects manuscript.
 
-  The Reproducible Run (code/run) executes six notebooks, one per part of the Results: detection validation and the
+  The Reproducible Run (code/run) executes seven notebooks, one per part of the Results: detection validation and the
   category sets; how often children see each category; how similar their exemplars are to other datasets'; category
-  geometry and domain clustering; individual children and age; and a check of every number the manuscript reports
+  geometry and domain clustering; individual children and age; the exact values of grouped
+  tests; and a check of every number the manuscript reports
   against its table. The notebooks recompute the statistics from category-level data (data/) and redraw the data
   figures. code/pipeline holds the scripts that built data/ from the restricted videos (detection with Qwen3.8-27B,
   DINOv3 embeddings, VEDB and curated datasets, human validation). BabyView videos and anything derived per frame are
